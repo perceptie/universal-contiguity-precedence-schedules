@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="370.610212pt" height="134pt" viewBox="0 0 370.610212 134" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 134
+L 370.610212 134
+L 370.610212 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 82 19
+L 281 19
+" clip-path="url(#p75d3780692)" style="fill: none; stroke: #192f43; stroke-width: 0.52"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 287 19
+L 369 19
+" clip-path="url(#p75d3780692)" style="fill: none; stroke: #192f43; stroke-width: 0.52"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 82.5 35
+L 114.5 35
+L 114.5 51
+L 82.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115.5 35
+L 147.5 35
+L 147.5 51
+L 115.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 148.5 35
+L 180.5 35
+L 180.5 51
+L 148.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 181.5 35
+L 213.5 35
+L 213.5 51
+L 181.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 214.5 35
+L 246.5 35
+L 246.5 51
+L 214.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 247.5 35
+L 279.5 35
+L 279.5 51
+L 247.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 287.5 35
+L 327.5 35
+L 327.5 51
+L 287.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #68aca5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 328.5 35
+L 368.5 35
+L 368.5 51
+L 328.5 51
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 82.5 52
+L 114.5 52
+L 114.5 68
+L 82.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 115.5 52
+L 147.5 52
+L 147.5 68
+L 115.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 148.5 52
+L 180.5 52
+L 180.5 68
+L 148.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 181.5 52
+L 213.5 52
+L 213.5 68
+L 181.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 214.5 52
+L 246.5 52
+L 246.5 68
+L 214.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 247.5 52
+L 279.5 52
+L 279.5 68
+L 247.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 287.5 52
+L 327.5 52
+L 327.5 68
+L 287.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #dceeea"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 328.5 52
+L 368.5 52
+L 368.5 68
+L 328.5 68
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 82.5 69
+L 114.5 69
+L 114.5 85
+L 82.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 115.5 69
+L 147.5 69
+L 147.5 85
+L 115.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 148.5 69
+L 180.5 69
+L 180.5 85
+L 148.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 181.5 69
+L 213.5 69
+L 213.5 85
+L 181.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #20817a"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 214.5 69
+L 246.5 69
+L 246.5 85
+L 214.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 247.5 69
+L 279.5 69
+L 279.5 85
+L 247.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #d1e9e4"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 287.5 69
+L 327.5 69
+L 327.5 85
+L 287.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 328.5 69
+L 368.5 69
+L 368.5 85
+L 328.5 85
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 82.5 86
+L 114.5 86
+L 114.5 102
+L 82.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 115.5 86
+L 147.5 86
+L 147.5 102
+L 115.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 148.5 86
+L 180.5 86
+L 180.5 102
+L 148.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 181.5 86
+L 213.5 86
+L 213.5 102
+L 181.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 214.5 86
+L 246.5 86
+L 246.5 102
+L 214.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #91c5be"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 247.5 86
+L 279.5 86
+L 279.5 102
+L 247.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #d1e9e4"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 287.5 86
+L 327.5 86
+L 327.5 102
+L 287.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 328.5 86
+L 368.5 86
+L 368.5 102
+L 328.5 102
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 82.5 103
+L 114.5 103
+L 114.5 119
+L 82.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 115.5 103
+L 147.5 103
+L 147.5 119
+L 115.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 148.5 103
+L 180.5 103
+L 180.5 119
+L 148.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 181.5 103
+L 213.5 103
+L 213.5 119
+L 181.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #c2e2db"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 214.5 103
+L 246.5 103
+L 246.5 119
+L 214.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #d5ebe6"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 247.5 103
+L 279.5 103
+L 279.5 119
+L 247.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #e3f0ee"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 287.5 103
+L 327.5 103
+L 327.5 119
+L 287.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 328.5 103
+L 368.5 103
+L 368.5 119
+L 328.5 119
+z
+" clip-path="url(#p75d3780692)" style="fill: #006e67"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="11.191772" transform="rotate(-0 2 11.191772)">Solver</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="181" y="11.191772" transform="rotate(-0 181 11.191772)">(a)  Structured orders (C1)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="324" y="11.194463" transform="rotate(-0 324 11.194463)">(b)  Compiled (C3)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="44.984131" transform="rotate(-0 2 44.984131)">USN-Opt</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="98.5" y="28.949524" transform="rotate(-0 98.5 28.949524)">100</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="98.5" y="45.076416" transform="rotate(-0 98.5 45.076416)">25</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="131.5" y="28.949524" transform="rotate(-0 131.5 28.949524)">300</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="131.5" y="45.076416" transform="rotate(-0 131.5 45.076416)">25</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="164.5" y="28.949524" transform="rotate(-0 164.5 28.949524)">600</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="164.5" y="45.076416" transform="rotate(-0 164.5 45.076416)">25</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="197.5" y="28.949524" transform="rotate(-0 197.5 28.949524)">1000</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="197.5" y="45.076416" transform="rotate(-0 197.5 45.076416)">25</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="230.5" y="28.949524" transform="rotate(-0 230.5 28.949524)">1500</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="230.5" y="45.076416" transform="rotate(-0 230.5 45.076416)">25</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="263.5" y="28.949524" transform="rotate(-0 263.5 28.949524)">2000</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="263.5" y="45.076416" transform="rotate(-0 263.5 45.076416)">25</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="307.5" y="28.949524" transform="rotate(-0 307.5 28.949524)">3-SAT</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="307.5" y="45.148926" transform="rotate(-0 307.5 45.148926)">86</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="348.5" y="28.949524" transform="rotate(-0 348.5 28.949524)">Unary</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="348.5" y="45.076416" transform="rotate(-0 348.5 45.076416)">100</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.6px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="62.053418" transform="rotate(-0 2 62.053418)">USN-Opt-v2</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="98.5" y="62.076416" transform="rotate(-0 98.5 62.076416)">25</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="131.5" y="62.076416" transform="rotate(-0 131.5 62.076416)">25</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="164.5" y="62.076416" transform="rotate(-0 164.5 62.076416)">25</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="197.5" y="62.076416" transform="rotate(-0 197.5 62.076416)">25</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="230.5" y="62.148926" transform="rotate(-0 230.5 62.148926)">20</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="263.5" y="62.148926" transform="rotate(-0 263.5 62.148926)">20</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="307.5" y="62.148926" transform="rotate(-0 307.5 62.148926)">53</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="348.5" y="62.076416" transform="rotate(-0 348.5 62.076416)">100</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.6px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="79.057785" transform="rotate(-0 2 79.057785)">HiGHS</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="98.5" y="79.076416" transform="rotate(-0 98.5 79.076416)">25</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="131.5" y="79.076416" transform="rotate(-0 131.5 79.076416)">25</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="164.5" y="79.076416" transform="rotate(-0 164.5 79.076416)">25</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="197.5" y="79.148926" transform="rotate(-0 197.5 79.148926)">24</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="230.5" y="79.148926" transform="rotate(-0 230.5 79.148926)">20</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="263.5" y="79.148926" transform="rotate(-0 263.5 79.148926)">16</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="307.5" y="79.076416" transform="rotate(-0 307.5 79.076416)">100</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="348.5" y="79.076416" transform="rotate(-0 348.5 79.076416)">100</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8.6px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="96.057785" transform="rotate(-0 2 96.057785)">CP-SAT (conflict)</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="98.5" y="96.076416" transform="rotate(-0 98.5 96.076416)">25</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="131.5" y="96.076416" transform="rotate(-0 131.5 96.076416)">25</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="164.5" y="96.148926" transform="rotate(-0 164.5 96.148926)">20</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="197.5" y="96.148926" transform="rotate(-0 197.5 96.148926)">20</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="230.5" y="96.148926" transform="rotate(-0 230.5 96.148926)">20</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="263.5" y="96.148926" transform="rotate(-0 263.5 96.148926)">16</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="307.5" y="96.076416" transform="rotate(-0 307.5 96.076416)">100</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="348.5" y="96.076416" transform="rotate(-0 348.5 96.076416)">100</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8.6px; font-family: 'Times New Roman'; text-anchor: start; fill: #192f43" x="2" y="113.057785" transform="rotate(-0 2 113.057785)">Z3 (rank)</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="98.5" y="113.076416" transform="rotate(-0 98.5 113.076416)">25</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="131.5" y="113.076416" transform="rotate(-0 131.5 113.076416)">25</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="164.5" y="113.076416" transform="rotate(-0 164.5 113.076416)">25</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="197.5" y="113.148926" transform="rotate(-0 197.5 113.148926)">18</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="230.5" y="113.148926" transform="rotate(-0 230.5 113.148926)">15</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="263.5" y="113.148926" transform="rotate(-0 263.5 113.148926)">11</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="307.5" y="113.076416" transform="rotate(-0 307.5 113.076416)">100</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="348.5" y="113.076416" transform="rotate(-0 348.5 113.076416)">100</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="181" y="129.938146" transform="rotate(-0 181 129.938146)">All three proofs per input, out of 25</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #192f43" x="327" y="129.93435" transform="rotate(-0 327 129.93435)">Out of 100</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p75d3780692">
+   <rect x="0" y="0" width="370.610212" height="134"/>
+  </clipPath>
+ </defs>
+</svg>

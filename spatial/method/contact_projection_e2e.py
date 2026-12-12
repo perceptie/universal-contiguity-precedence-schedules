@@ -1,4 +1,4 @@
-"""Factorized Theorem 20 contact choices and frozen original-action replay."""
+"""Factorized contact choices for locked completion and frozen original-action replay."""
 from pathlib import Path
 import sys
 from itertools import combinations

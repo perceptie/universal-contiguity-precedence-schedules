@@ -1,88 +1,70 @@
 # Universal Contiguity in Precedence-Constrained Schedules
 
-Official code, benchmark suites, raw trial records, figure scripts, verification artifact, and Online Resource 1 accompanying:
+[Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920) · Zhejiang University
 
-> **Universal Contiguity in Precedence-Constrained Schedules: Complexity Tiers, Exact Selection, and Primal--Dual Locked Spatial Completion**  
-> Zixi Wang and Weimin Wu  
-> *State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, College of Control Science and Engineering, Zhejiang University, Hangzhou 310027, China*
+Can we replace a workpiece's operations by one event before choosing an order? In the [opening example](figures/fig01_residence.pdf), one workpiece can be grouped in nine of thirteen orders. Letting either neighbour move with it makes the grouping possible in all thirteen. This repository contains the algorithms, inputs and numerical evidence for the paper, including [Online Resource 1](supplementary/ESM_1.pdf).
 
----
+## Reproduce the checks
 
-## Overview
-
-In heavy assembly yards such as shipbuilding, each hull block occupies a locked axis-aligned floor footprint from its entry event until physical release. **Universal residence-shrinking normalization ($\mathrm{USN}$)** certifies—prior to solving the downstream spatial completion problem—which subset of unstarted owners can be contracted into contiguous macro-events across *every* linear extension of the remaining precedence partial order while all external timestamps remain fixed.
-
-This companion repository contains:
-
-1. **`engine/`** — Unified C++20 implementation of `USN-Opt` (word-parallel SCC-condensed screening, intersection-pruned width-two dual-Horn compilation, gated Nemhauser--Trotter persistency, dependency-aware branch-and-reduce, and residual-core hooks), C header (`usn_opt.h`), and Python bindings (`usn_opt.py`, `compiled.py`, `solver_options.py`, `verification.py`).
-2. **`combinatorial/`** — Track I benchmark suites **C0–C3** (13,416 runs across 613 frozen gzipped inputs, 27 per-lane JSONL raw journals, `USN-Opt`, earlier branch-and-reduce baseline `USN-Opt-v2`, `HiGHS-MILP`, `CP-SAT`, and `Z3`, plus audited CSV/JSON summaries and dual-window certificates).
-3. **`spatial/`** — Track II locked spatial completion suites **S1–S4b** and BFS control gate (4,470 distinct timed completion calls across 223 frozen shipyard-inspired inputs + 84 S4a bay-width sensitivity variants, MILP/CP/SMT encoders, contact projection, convex sub-block lifting, exact arbitrary-precision release-ideal area-obstruction DP `peak_area.cpp` and `independent_area.py`, 35 verified minimal area cores, 421 independent check files, and all 4,470 raw per-call JSON records).
-4. **`figures/`** — Publication vector figures (`fig01`–`fig09`, `.pdf` and `.svg`), editable PowerPoint sources (`fig02_architecture.pptx`, `fig03_theory_mechanisms.pptx`), Blender 3D bay-state script and renders for Fig. 1, and reproducible Matplotlib scripts (`draw_anor_comb.py`, `draw_anor_spatial.py`).
-5. **`supplementary/`** — **Online Resource 1 (`ESM_1.pdf`, Tables S1–S20)** and `generate_tables.py`, which regenerates all 5 main tables and all 20 supplementary tables directly from the raw records in `combinatorial/` and `spatial/`.
-6. **`verify_artifact.py`** & **`SHA256SUMS`** — One-command end-to-end cryptographic and mathematical verification of the artifact.
-
----
-
-## Quick Verification
-
-Prerequisites: Python 3.10+ and a C++20 compiler (`g++` or `clang++`). (Full benchmark re-execution additionally uses `ortools` for CP-SAT / HiGHS-MILP, `z3-solver`, `numpy`, and `matplotlib`.)
+Use Python 3.10 or later and a C++20 compiler. The checks use the standard library and build native code in temporary directories. Run from the repository root.
 
 ```bash
 python3 -B verify_artifact.py
 ```
 
-`verify_artifact.py` performs seven live checks in a few seconds:
+The script verifies the SHA-256 manifest, compiles the selection engine, exercises the Python API, runs four deadline regression tests and enumerates the 13,824 release ideals for the obstruction in Appendix D. It enumerates the six-event example in Figure 5, checks counts against journals and published summaries, and compares regenerated tables with the release digests. The final checks match combinatorial registration records with trial journals and exported results, enumerate the opening example, recalculate paired comparisons, certify the 21-unit area peak and replay all positive spatial witnesses. The checks in [verify_examples.py](verify_examples.py), [verify_area.py](verify_area.py), [verify_records.py](verify_records.py) and [verify_replay.py](verify_replay.py) also run independently with Python alone.
 
-1. **Cryptographic integrity:** Verifies every file listed in `SHA256SUMS`.
-2. **C++20 `USN-Opt` compilation & API check:** Compiles `engine/usn_core.cpp` fresh into a temporary shared library and runs the documented exact selection and independent event-level audit check.
-3. **Deadline-boundary regression tests:** Runs `spatial/test_dual_deadline.py` (4/4 tests, including fresh C++20 compilation of `spatial/native/peak_area.cpp` and exact 15-owner verification on `random_handoff_n80_s0`).
-4. **Appendix D 15-owner area core:** Independently enumerates all `13,824` release ideals of `random_handoff_n80_s0`, confirming full-core minimum peak `19 > 18` and all 15 single-owner deletions `<= 18`.
-5. **Figure 3c six-event mutual repair:** Exhaustively enumerates all `30` linear extensions of the 6-event partial order (`0->2, 1->5, 3->5, 4->1, 4->3`), confirming single sub-blocks `A={0,1}` and `B={2,3}` each fail on `2/30` extensions while their union `A U B` passes `30/30`.
-6. **Headline experimental counts:** Re-aggregates raw journals, row ledgers, and audit files to confirm all reported counts (13,416 combinatorial runs, 75/75 `USN-Opt` proofs at `u=2,000`, 4,470 spatial calls, 2,520 replayed YES witnesses covering 212,942 physical actions with 0 violations, 36/36 S1 coverage across all three paradigms, 112/112 CP-SAT S3 coverage, 35 verified minimal area obstructions, and 84 S4a capacity evaluations: 35 Area NO / 14 Shape NO / 28 YES / 7 Unresolved).
-7. **Live table regeneration:** Executes `supplementary/generate_tables.py` into a temporary output directory to confirm all 5 main tables and 20 Online Resource 1 tables regenerate cleanly from raw records.
+The check uses archived trial records. It neither reruns the benchmark campaigns nor solves all the spatial models. The replay checker reconstructs the width variants and applies the original action and geometry checks to each positive result. It does not reprove geometric infeasibility. The combinatorial checks match stored witnesses and audit flags with the records. They do not regenerate the full C3 event orders or check every selection witness for feasibility anew. The campaign launchers and collection scripts document the measurement environment. Some of those scripts read machine-specific logs and provenance files excluded from this release. The portable entry points above work directly from the distributed records. Changes to tracked figure files or tables can invalidate the checksums. Use a separate copy for editing.
 
----
+## Trace a result
 
-## Building the C++20 Engine and Reproducing Figures / Tables
+| Question | Where to look |
+| --- | --- |
+| Why can two groups work together when one fails? | [Support and conflict](figures/fig02_support.pdf), [mutual repair](figures/fig05_repair.pdf), `verify_examples.py` and the Figure 5 check in `verify_artifact.py` |
+| Which solver closes each instance? | [C1 trials](combinatorial/c1_benchmark.csv), [C3 comparisons](combinatorial/c3_dichotomy.csv) and [Figure 3](figures/fig03_coverage.pdf) |
+| Which selection rules matter? | [C2 trials](combinatorial/c2_ablation.csv) and [Figure 4](figures/fig04_ablation.pdf). The script recomputes paired signed-rank tests and Holm adjustments. |
+| What happens when extra precedences rule out a feasible order? | [Figure 6](figures/fig06_decision.pdf) and [S3 calls](spatial/s3_primal_dual_r4_r5.csv) |
+| Does contraction save solve time? | [S1 calls](spatial/s1_scaling.csv) and [Figure 7](figures/fig07_spatial.pdf) |
+| How much additional width suffices? | [S4a width records](spatial/s4_capacity_sensitivity.csv), [Figure 8](figures/fig08_widths.pdf) and Tables S17–S19 |
 
-### Build the C++20 `USN-Opt` shared library
+In C1 at 2,000 owners, USN-Opt proved optimality on 75 runs from 25 different inputs. In the compiled C3 plain formulas it proved 86 of 100, while three general methods proved all 100. In S4a, five of fourteen layouts have an exact integer widening threshold, one has a two-sided interval and eight have one-sided bounds. Width increments and area increments use different units.
+
+## Data and implementation
+
+* [engine](engine/) provides the C++20 implementation and Python interface.
+* [combinatorial](combinatorial/) contains the C0–C3 scripts, 613 compressed inputs, trial journals, audit summaries and tables covering 13,416 runs.
+* [spatial](spatial/) contains the encodings, frozen inputs, 4,470 call records including 702 controls, area obstructions and replay audits. The 2,520 positive calls account for 212,942 replayed actions.
+* [figures](figures/FIGURE_MANIFEST.md) lists the eight PDFs, four editable PowerPoint files, Blender scene script and four statistical plots with SVG and CSV files.
+* [supplementary](supplementary/) contains Online Resource 1, the numerical table generator and the reference hashes.
+
+The measurements used the same Linux x86-64 engine build for both sets of experiments. Its SHA-256 was `308e92750b8668ebf491e21a3cd5710497e80bc7058b9bfe41c6d6f3c2ed510b`. [Engine fingerprints](supplementary/engine_hashes.csv) record the phase, core number, start or finish marker and native SHA-256 value extracted from the spatial logs. The verifier compares all 144 entries with the binary hash in the selection environment record. The runs used Python 3.12.3, g++ 13.3.0, OR-Tools 9.15.6755, HiGHS 1.12.0 and Z3 4.15.3. Solver experiments use OR-Tools, z3-solver and NumPy. The plots also require pandas and Matplotlib. Building on other systems can change binary hashes and timings.
+
 ```bash
 make -C engine
-```
-(The Linux x86-64 benchmark campaigns reported in the paper were executed with an identical C++20 build of `engine/usn_core.cpp` using `g++ 13.3.0`, ELF SHA-256 `308e92750b8668ebf491e21a3cd5710497e80bc7058b9bfe41c6d6f3c2ed510b`.)
-
-### Build the spatial native libraries (`libusn_core` + `peak_area`)
-```bash
 bash spatial/build.sh
 ```
 
-### Regenerate all LaTeX tables (Main Tables 2–6 & Online Resource 1 Tables S1–S20)
-```bash
-USN_TAB_DIR=/tmp/usn_tables python3 -B supplementary/generate_tables.py
-```
+## Regenerate the tables
 
-### Regenerate data figures (Figs. 4–9)
-```bash
-python3 -B figures/draw_anor_comb.py
-python3 -B figures/draw_anor_spatial.py
-```
+Table 1 summarizes the theory. The generator writes the four numerical main tables, Table D1, Tables S1–S20 and a JSON summary. For Table S20 it runs the deadline tests, which need the C++20 compiler.
 
----
+```bash
+out=$(mktemp -d)
+USN_TAB_DIR="$out" python3 -B supplementary/generate_tables.py
+```
 
 ## Citation
 
-If you use this code or benchmark archive, please cite:
-
 ```bibtex
-@article{WangWu2026USN,
-  author  = {Zixi Wang and Weimin Wu},
-  title   = {Universal Contiguity in Precedence-Constrained Schedules: Complexity Tiers, Exact Selection, and Primal--Dual Locked Spatial Completion},
-  journal = {Annals of Operations Research},
-  year    = {2026},
-  note    = {Submitted manuscript; code and Online Resource~1 at \url{https://github.com/perceptie/universal-contiguity-precedence-schedules}}
+@unpublished{WangWu2026USN,
+  author = {Zixi Wang and Weimin Wu},
+  title  = {Universal Contiguity in Precedence-Constrained Schedules},
+  year   = {2026},
+  note   = {Manuscript and companion research artifact},
+  url    = {https://github.com/perceptie/universal-contiguity-precedence-schedules}
 }
 ```
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE)

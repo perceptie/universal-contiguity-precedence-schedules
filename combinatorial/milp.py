@@ -1,4 +1,4 @@
-"""Theorem 5 integer model, with the installed OR-Tools HiGHS adapter."""
+"""Support and conflict integer model, with the installed OR-Tools HiGHS adapter."""
 import math
 import os
 import re

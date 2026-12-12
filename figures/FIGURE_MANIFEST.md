@@ -1,17 +1,38 @@
-# Figure Manifest — Universal Contiguity in Precedence-Constrained Schedules
+# Figures for Universal Contiguity in Precedence-Constrained Schedules
 
-- **Journal Format:** *Annals of Operations Research* (`sn-jnl`, single-column width **`130.74 mm`** / `370.602 pts`)
-- **Typography:** 100% embedded TrueType fonts across all 9 PDFs (0 Arial, 0 Helvetica, 0 Type 3): Figs. 1 and 4–9 use `TimesNewRomanPS` + `STIXGeneral`; Figs. 2–3 (native editable `.pptx` exported to `.pdf`) embed metric-identical `LiberationSerif` with math-operator fallbacks.
-- **Visual & Accessibility Design:** Unified Okabe–Ito + dark-ink palette double-encoded with line styles, markers, and hatches for color and grayscale legibility.
+Each PDF is sized for the 372 TeX point column (about 130.74 mm). The drawings use navy for the reference order, teal for a contraction or a positive result and rust for an obstruction. Labels, line styles and symbols carry the distinctions in greyscale. The distributed PDFs embed Times New Roman and, where needed, mathematical glyphs.
 
-| Fig | Stem | Print Size (mm) | Editable Source & Export | Live Data / Witness Source |
-|---|---|---|---|---|
-| **Fig. 1** | `fig01_scenario_usn` | `130.74 × 98.0` | Blender 5.2.2 LTS (`render_fig01_blender.py`) + Matplotlib vector (`compose_fig01.py`, `.svg`, `.pdf`) | Fixed 6-event illustrative instance (`(0,0),(1,0),(2,0)`, $p\prec t$, $q: 2\to 1$) |
-| **Fig. 2** | `fig02_architecture` | `130.74 × 104.0` | Native PowerPoint (`build_fig02_pptx.py` → `.pptx` → `.pdf`) | Theorems 4, 5, 9, 11, 19, 23, 26, 27; Propositions 10, 25; Algs. 1–2 |
-| **Fig. 3** | `fig03_theory_mechanisms` | `130.74 × 112.0` | Native PowerPoint (`build_fig03_pptx.py` → `.pptx` → `.pdf`) | Lemmas 3, 6, 14; Theorems 18, 19; exact 6-event mutual-repair witness (`0→2,1→5,3→5,4→1,4→3`) |
-| **Fig. 4** | `fig04_c0_c2_screening_ablation` | `130.74 × 104.0` | Python / Matplotlib (`draw_anor_comb.py`, `.svg`, `.pdf`) | `combinatorial/{c0_screening_compiler.csv,c2_ablation.csv,formal_anor_stats.json}` |
-| **Fig. 5** | `fig05_c1_scaling_weighted` | `130.74 × 128.0` | Python / Matplotlib (`draw_anor_comb.py`, `.svg`, `.pdf`) | `combinatorial/{c1_benchmark.csv,c1_weighted.csv,inputs/*.json.gz}` |
-| **Fig. 6** | `fig06_c2_c3_clique_dichotomy` | `130.74 × 104.0` | Python / Matplotlib (`draw_anor_comb.py`, `.svg`, `.pdf`) | `combinatorial/{c2_phase_grid.csv,c3_dichotomy.csv}` |
-| **Fig. 7** | `fig07_s1_s2_spatial_encodings` | `130.74 × 134.0` | Python / Matplotlib (`draw_anor_spatial.py`, `.svg`, `.pdf`) | `spatial/{s1_scaling.csv,s2_paired.csv}` |
-| **Fig. 8** | `fig08_s3_subblock_commitment_cores` | `130.74 × 110.0` | Python / Matplotlib (`draw_anor_spatial.py`, `.svg`, `.pdf`) | `spatial/{spectrum_r4_r5.json,spectrum_r4_r5.csv,dual_area_cores.json}` |
-| **Fig. 9** | `fig09_s4_capacity_commitments` | `130.74 × 104.0` | Python / Matplotlib (`draw_anor_spatial.py`, `.svg`, `.pdf`) | `spatial/s4_capacity_sensitivity.csv` (84 direct fresh CP-SAT + DP evaluations) |
+| Figure | File stem | What to check |
+| --- | --- | --- |
+| 1 | fig01_residence | The same bay just after entry of T, with and without a prior release of I. The bottom timeline exchanges the two outside events. |
+| 2 | fig02_support | On the left I needs at least one neighbour. On the right each possible order of the two blocks violates a precedence. |
+| 3 | fig03_coverage | C1 requires three optimality proofs per input. C3 uses one run per compiled formula and method. Only methods appearing in both panels are shown. |
+| 4 | fig04_ablation | Median capped times are paired by input. Ratios are plotted on a log scale. Tests use the time differences and eight comparisons per family. |
+| 5 | fig05_repair | Two choices of sub-blocks on a fixed six-event order. The counts use all 30 extensions. |
+| 6 | fig06_decision | The area screen uses the original constraints. Rejection after adding arcs returns control to the unrestricted search. The example is the 40-owner handoff, seed 2. |
+| 7 | fig07_spatial | The same 12 layouts within each family are compared on each backend. Each plotted ratio uses the medians of three runs per method. |
+| 8 | fig08_widths | Each of the 14 rows contains six tested widths. Blank cells were untested. The outline marks the original width used for the last three columns. |
+
+## Editable drawings
+
+Figures 1, 2, 5 and 6 are single-slide PowerPoint files. The nodes, paths, labels and timelines can be edited as objects. The two views in Figure 1 are original Blender Cycles renders. The embedded images have 695 pixels per inch at print size. Their PNG files are included in `bay/` so editing the slide does not require Blender. The script constructs the geometry, materials and lighting without external assets.
+
+Run the following in a working copy of this directory. Rendering is optional. These commands overwrite the corresponding artwork.
+
+```bash
+blender --background --factory-startup --python render_bay.py
+python3 -B make_diagrams.py
+soffice --headless --convert-to 'pdf:impress_pdf_Export:{"UseLosslessCompression":{"type":"boolean","value":"true"},"ReduceImageResolution":{"type":"boolean","value":"false"}}' --outdir . fig*.pptx
+```
+
+The original export used Blender 5.2.2, python-pptx 1.0.2 and LibreOffice. Make Times New Roman available to the exporting application and inspect the exported fonts with `pdffonts`. Font substitution and rendering engines can change line lengths or the output bytes.
+
+## Statistical graphics
+
+Figures 3, 4, 7 and 8 have matching PDF, SVG and CSV files. Run the following from a copy of the public repository. To use the script elsewhere, give `--data-root` the directory containing `combinatorial/` and `spatial/`.
+
+```bash
+python3 -B figures/plot_results.py
+```
+
+The plotting environment used Python 3.12, NumPy 2.5.5, pandas 3.1.1 and Matplotlib 3.11.2. The script checks grouping, axis limits and text placement. It prefers Times New Roman, then Liberation Serif, then STIXGeneral. PDF fonts are embedded. SVG text stays editable. Figure 4 uses the archived statistical results for the right column. Run `python3 -B verify_examples.py` to recalculate the exact tests and the Holm adjustments from individual calls.

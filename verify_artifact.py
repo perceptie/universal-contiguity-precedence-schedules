@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """End-to-end verification script for the Universal Contiguity companion artifact.
 
-Runs seven independent checks using only the Python standard library + a C++20 compiler:
+Runs eleven checks using only the Python standard library + a C++20 compiler:
   1. Cryptographic SHA-256 check of all files listed in SHA256SUMS
   2. Fresh C++20 compilation of engine/usn_core.cpp and Python API smoke test
   3. Spatial deadline-boundary regression suite (spatial/test_dual_deadline.py, 4/4)
   4. Exact Appendix D 15-owner area-obstruction verification (random_handoff_n80_s0)
-  5. Exhaustive Figure 3c 6-event mutual-repair witness check (30 linear extensions)
+  5. Exhaustive Figure 5 6-event mutual-repair witness check (30 linear extensions)
   6. Headline empirical tallies re-aggregated directly from raw journals & ledgers
-  7. Live regeneration of all 5 main tables + 20 Online Resource 1 tables into a temp dir
+  7. Live regeneration of all 4 numerical main tables and Table D1 + 20 Online Resource 1 tables into a temp dir
+  8. Order witnesses, proof counts, ablations, commitment probes and width bounds
+  9. Lower and upper bounds for the 21-unit handoff
+ 10. Original-action replay for every positive spatial call
+ 11. Match combinatorial registrations to journals and exported result tables
 """
 from __future__ import annotations
 
@@ -41,16 +45,19 @@ def check_1_checksums() -> None:
     manifest = ROOT / "SHA256SUMS"
     assert manifest.is_file(), "Missing SHA256SUMS manifest"
     checked = 0
+    seen = set()
     for line in manifest.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         digest, rel = line.split("  ", 1)
+        assert rel not in seen and not Path(rel).is_absolute() and ".." not in Path(rel).parts
+        seen.add(rel)
         target = ROOT / rel
         assert target.is_file(), f"Missing file in SHA256SUMS: {rel}"
         actual = sha256_file(target)
         assert actual == digest, f"SHA-256 mismatch for {rel}: expected {digest}, got {actual}"
         checked += 1
-    print(f"[1/7] SHA256SUMS integrity verified: {checked}/{checked} files OK")
+    print(f"[1/11] SHA256SUMS integrity verified: {checked}/{checked} files OK")
 
 
 def check_2_engine_build() -> None:
@@ -89,7 +96,7 @@ def check_2_engine_build() -> None:
             text=True,
         )
         assert "API_OK" in out.stdout
-    print(f"[2/7] Fresh C++20 engine build ({lib_name}) + API & event audit OK")
+    print(f"[2/11] Fresh C++20 engine build ({lib_name}) + API & event audit OK")
 
 
 def check_3_deadline_tests() -> None:
@@ -102,7 +109,7 @@ def check_3_deadline_tests() -> None:
     )
     combined = proc.stderr + "\n" + proc.stdout
     assert "Ran 4 tests" in combined and "\nOK" in combined, combined
-    print("[3/7] Spatial deadline-boundary regression suite: 4/4 tests OK")
+    print("[3/11] Spatial deadline-boundary regression suite: 4/4 tests OK")
 
 
 def check_4_appendix_d_core() -> None:
@@ -129,11 +136,11 @@ def check_4_appendix_d_core() -> None:
     s1_rows = [r for r in s4b if r["case_id"] == "random_handoff_n80_s1"]
     assert len(s1_rows) == 12
     assert sum(1 for r in s1_rows if r["status"] == "NO") == 6
-    print("[4/7] Appendix D 15-owner core verified: 13,824 ideals, peak 19 > 18, 15/15 deletions <= 18")
+    print("[4/11] Appendix D 15-owner core verified: 13,824 ideals, peak 19 > 18, 15/15 deletions <= 18")
 
 
 def check_5_mutual_repair() -> None:
-    # Exact 6-event partial order from Section 4 / Figure 3c:
+    # Exact 6-event partial order from Figure 5:
     # Events 0..5, covers 0->2, 1->5, 3->5, 4->1, 4->3; sub-blocks A={0,1}, B={2,3}
     edges = [(0, 2), (1, 5), (3, 5), (4, 1), (4, 3)]
     exts = [
@@ -180,10 +187,20 @@ def check_5_mutual_repair() -> None:
     ok_B = sum(can_contract(e, [{2, 3}]) for e in exts)
     ok_AB = sum(can_contract(e, [{0, 1}, {2, 3}]) for e in exts)
     assert (ok_A, ok_B, ok_AB) == (28, 28, 30), f"Unexpected mutual-repair counts: {(ok_A, ok_B, ok_AB)}"
-    print("[5/7] Figure 3c 6-event mutual repair verified: A=28/30, B=28/30, A U B=30/30")
+    print("[5/11] Figure 5 6-event mutual repair verified: A=28/30, B=28/30, A U B=30/30")
 
 
 def check_6_headline_counts() -> None:
+    with (ROOT / "supplementary/engine_hashes.csv").open(newline="") as f:
+        samples = list(csv.DictReader(f))
+    digest = json.loads((ROOT / "combinatorial/formal_anor_stats.json").read_bytes())[
+        "host"]["start"]["binaries"]["engine/libusn_core.so"]
+    cpus = {int(row["cpu"]) for row in samples}
+    assert len(samples) == 144 and len(cpus) == 24
+    assert {(r["phase"], int(r["cpu"]), r["boundary"]) for r in samples} == set(
+        itertools.product(("control", "matrix", "audit"), cpus, ("start", "finish")))
+    assert {r["native_sha256"] for r in samples} == {digest}
+    print("All 144 spatial engine digests agree with the selection library.")
     comb = ROOT / "combinatorial"
     sp = ROOT / "spatial"
 
@@ -228,7 +245,7 @@ def check_6_headline_counts() -> None:
     assert cov[("s3", "Z3", "USN-PrimalDual")] == 111
     assert cov[("s3", "HiGHS-MILP", "USN-PrimalDual")] == 60
     print(
-        "[6/7] Headline counts verified: 13,416 comb (75/75 @ u=2000), "
+        "[6/11] Headline counts verified: 13,416 comb (75/75 @ u=2000), "
         "4,470 spatial (36/36 S1, 112/112 S3 CP-SAT, 35 cores, 84 S4a)"
     )
 
@@ -236,6 +253,8 @@ def check_6_headline_counts() -> None:
 def check_7_table_regeneration() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ)
+        env["USN_EXP_DIR"] = str(ROOT / "combinatorial")
+        env["USN_SPATIAL_DIR"] = str(ROOT / "spatial")
         env["USN_TAB_DIR"] = tmp
         out = subprocess.run(
             [sys.executable, "-B", str(ROOT / "supplementary/generate_tables.py")],
@@ -244,13 +263,18 @@ def check_7_table_regeneration() -> None:
             capture_output=True,
             text=True,
         )
-        assert "GENERATED 5 MAIN TABLES + 20 SUPPLEMENT TABLES" in out.stdout
+        assert "GENERATED 4 NUMERICAL MAIN TABLES + D1 + 20 SUPPLEMENT TABLES" in out.stdout
         tex_files = sorted(Path(tmp).glob("*.tex"))
         assert len(tex_files) == 25, f"Expected 25 generated .tex tables, got {len(tex_files)}"
-    print("[7/7] Live table regeneration verified: 5 main + 20 Online Resource 1 tables OK")
+        expected = (ROOT / "supplementary/TABLES.sha256").read_text().splitlines()
+        actual = [f"{sha256_file(f)}  {f.name}" for f in sorted(Path(tmp).iterdir()) if f.is_file()]
+        assert actual == expected, "Generated table or numerical summary differs from release"
+    print("[7/11] Reproduced Tables 2–5, D1 and S1–S20 and numerical summary byte for byte")
 
 
 def main() -> None:
+    if not __debug__:
+        raise RuntimeError("Run without -O to retain validation checks.")
     check_1_checksums()
     check_2_engine_build()
     check_3_deadline_tests()
@@ -258,7 +282,19 @@ def main() -> None:
     check_5_mutual_repair()
     check_6_headline_counts()
     check_7_table_regeneration()
-    print("\nALL 7 ARTIFACT VERIFICATION CHECKS PASSED.")
+    import verify_examples
+    verify_examples.main(ROOT)
+    print("[8/11] Example, experiment and figure checks OK")
+    import verify_area
+    verify_area.main(ROOT)
+    print("[9/11] Handoff seed 1 area bounds OK")
+    import verify_replay
+    verify_replay.main(ROOT)
+    print("[10/11] Spatial replay OK")
+    import verify_records
+    verify_records.main(ROOT)
+    print("[11/11] Combinatorial registration and result records agree")
+    print("\nALL 11 ARTIFACT VERIFICATION CHECKS PASSED.")
 
 
 if __name__ == "__main__":
