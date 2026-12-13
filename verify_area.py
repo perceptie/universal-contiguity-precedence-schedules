@@ -35,11 +35,11 @@ def read_case(spatial):
     return model, proof["standalone"]
 
 
-def lower_bound(events, releases, ancestors, residents, areas):
+def lower_bound(events, releases, ancestors, residents, areas, subset=SUBSET):
     # Compute ancestry before projecting away the uncharged owners.
     before, admitted = {}, {}
-    charged = frozenset(SUBSET)
-    for j in SUBSET:
+    charged = frozenset(subset)
+    for j in subset:
         past = ancestors[releases[j]]
         before[j] = {i for i in charged if releases[i] in past}
         entries = {events[e] for e in past if e != releases[events[e]]}
@@ -48,8 +48,8 @@ def lower_bound(events, releases, ancestors, residents, areas):
     # Enumerate subsets in size order. A valid transition removes a possible
     # last release, leaving an ideal already evaluated at the preceding level.
     peak = {frozenset(): 0}
-    for size in range(1, len(SUBSET) + 1):
-        for group in combinations(SUBSET, size):
+    for size in range(1, len(subset) + 1):
+        for group in combinations(subset, size):
             ideal = frozenset(group)
             if any(not before[i] <= ideal for i in group):
                 continue
@@ -117,6 +117,10 @@ def main(root):
         ancestors[e] = preds[e].union(*(ancestors[p] for p in preds[e]))
 
     count, lower = lower_bound(events, releases, ancestors, residents, areas)
+    smaller = tuple(i for i in SUBSET if i not in {52, 72})
+    values = lower_bound(events, releases, ancestors, residents, areas, smaller)
+    require(values == (2560, 20), f"Unexpected result on the geometric subfamily {values}")
+    print("Geometric subfamily: 13 owners, 2,560 release ideals, scalar peak 20.")
     upper = upper_bound(proof["release_order"], order, ancestors, events, releases, residents, areas)
     # Integer cell union for these two small rectangular bays.
     capacity = len({(x, y) for a, b, w, h in model["regions"]

@@ -1,4 +1,4 @@
-"""Generate Tables 2--5 and D1, Tables S1--S20 and anor_numbers.json.
+"""Generate Tables 2--6, Tables S1--S23 and anor_numbers.json.
 
 Set USN_EXP_DIR, USN_SPATIAL_DIR and USN_TAB_DIR to override the data and
 output directories. Relative overrides are resolved from the working directory.
@@ -103,9 +103,17 @@ def supplement_table(number, title, columns, heading, rows, note="", sep=3):
     assert set(columns) <= set("lcr") and heading.count("&") == ncols - 1
     assert rows and all(row.count("&") == ncols - 1 for row in rows)
     # Keep related inputs on the same page, particularly matched C3 pairs.
-    group_size = {3: 6, 6: 8, 7: 6, 8: 6, 15: 5, 19: 3}.get(number, 1)
+    group_size = {3: 6, 6: 8, 7: 6, 8: 6, 10: 6, 11: 9, 12: 4, 13: 3, 14: 7, 15: 5, 18: 14, 19: 3, 20: 10}.get(number, 1)
+    def keep_with_next(i):
+        if number == 2:
+            return rows[i - 1].split("&")[:2] == rows[i].split("&")[:2]
+        if number == 5:
+            return i not in (8, 16, 24, 34, 44, 54)
+        if number == 17:
+            return i not in (12, 18, 22, 35)
+        return i % group_size != 0
     body = "\n".join(
-        row + ("*" if i < len(rows) and i % group_size else "")
+        row + ("*" if i < len(rows) and keep_with_next(i) else "")
         for i, row in enumerate(rows, 1)
     )
     lastfoot = ""
@@ -272,7 +280,7 @@ def main():
     protocol = [
         rf"C0 & {n_c0_inp} orders in 4 families & 3 screening methods, full and pruned compilation & 3 & 15\\",
         rf"C1 & {n_c1_inp} standard, {n_c1w_inp} weighted, {n_frontier} large & 6 exact methods, 2 approximations and bounds on large cases & 3 or 1 & 20, 60, 180\\",
-        rf"C2 & {n_c2a_ci}+{n_c2a_ds} ablation inputs, {n_c2p_inp} clique inputs & 8 individual changes to USN-Opt and 5 solvers on the clique grid & 3 or 2 & 20, 15\\",
+        rf"C2 & {n_c2a_ci}+{n_c2a_ds} ablation inputs, {n_c2p_inp} clique inputs & 8 option changes in USN-Opt and 5 solvers on the clique grid & 3 or 2 & 20, 15\\",
         rf"C3 & {n_c3_comp} compiled pairs, {n_c3_raw} raw pairs & 6 methods on formulas and unary controls, plus two checks & 1 & 20\\",
         r"\midrule",
         rf"S1 & {n_s1_inp} layouts in R1--R3 & Full, TG and USN on all 3 solvers & 3 & 30\\",
@@ -282,10 +290,10 @@ def main():
         rf"S4b & {n_s4b_inp} R5 layouts at $N=80$ & 4 methods on all 3 solvers & 1 & 180\\",
     ]
     manuscript_table(
-        "tab2_protocol", "protocol", "Experimental units, repetitions and time limits",
+        "tab2_protocol", "protocol", "Instance design and per-call budgets for the two computational studies",
         r"l>{\raggedright\arraybackslash}p{.232\linewidth}>{\raggedright\arraybackslash}p{.352\linewidth}cr",
         r"Suite & Inputs & Comparison & Repeats & Limit (s)", protocol,
-        r"Limits apply per call. C1 runs each large case once at 60~s and once at 180~s per method "
+        r"TG denotes target-guarded contraction. C1 runs each large case once at 60~s and once at 180~s per method "
         r"in each batch. Other C1 cases run three times at 20~s. C2 lists ablation before the clique grid. "
         r"In S2 and S3, R4 runs once and all other layouts three times. "
         rf"The separate 2~s area test covers {sp_audit['frozen_inputs']} frozen inputs and {n_s4a_var} width settings. "
@@ -320,23 +328,30 @@ def main():
             item[kind] = {"proved": count, "inputs": len(sample)}
         coverage_rows.append(" & ".join(fields) + r"\\")
         coverage[method] = item
+    ablation = "-conflict_horn_fp"
+    ablation_cells = []
+    for kind in ("plain", "unary"):
+        sample = [r for r in c3_max if r["kind"] == kind and r["method"] == ablation]
+        assert len(sample) == len(formula_ids)
+        assert {(r["v"], r["ratio"], r["seed"]) for r in sample} == formula_ids
+        ablation_cells.append(f"{sum(r['status']=='OPTIMAL' for r in sample)}/{len(sample)}")
+    coverage_rows.append(r"Without conflict--Horn closure & -- & -- & " + " & ".join(ablation_cells) + r"\\")
     summary["table3_coverage"] = coverage
     manuscript_table(
-        "tab3_coverage", "coverage", "Optimality proofs on large orders and matched formulas",
+        "tab3_coverage", "coverage", "Proof coverage by run and by distinct input under a 20~s limit",
         "lrrrr",
-        r" & \multicolumn{2}{c}{C1, $u=2{,}000$} & \multicolumn{2}{c}{C3, compiled \texttt{max}}\\"
+        r" & \multicolumn{2}{c}{C1, $u=2{,}000$} & \multicolumn{2}{c}{C3, compiled maximization}\\"
         r"\cmidrule(lr){2-3}\cmidrule(l){4-5}"
         r"Method & Runs & Strict inputs & Plain & Unary",
         coverage_rows,
         r"Each run has 20~s. A strict C1 success requires a proof in all three runs on the same input. "
         r"C3 tests each formula (plain) and its unary control once. A dash marks an untested method. "
-        r"Table~\ref{tab:si-s8} includes the additional C3 ablation.",
+        r"The last row disables the conflict--Horn fixed point in USN-Opt (Table~\ref{tab:si-s8}).",
     )
 
     # Table 4 uses only the matched five-method batch at each time limit.
     fr5 = [x for x in c1_fr if x.get("suite") == "frontier_five"]
     seeds_fr = sorted({int(x["seed"]) for x in fr5})
-    frontier_rows = []
     frontier_numbers = []
     for sd in seeds_fr:
         for cap in (60, 180):
@@ -353,27 +368,28 @@ def main():
             assert hi_ub == by_m["HiGHS-MILP"]["upper"]
             assert all(x["audit"] for x in by_m.values() if x.get("objective") is not None)
             assert gap_hi >= 0 and gap_mat >= 0
-            frontier_rows.append(
-                rf"{sd} & {cap} & {nat_lb} & {cp_lb} & {hi_lb} & {z3_lb} & {hi_ub} & {mat_ub} & "
-                rf"$[{best_lb},{min(hi_ub, mat_ub)}]$ & {gap_hi} ({gap_mat})\\"
-            )
             frontier_numbers.append(dict(seed=sd, cap=cap, nat_lb=nat_lb, cp_lb=cp_lb, hi_lb=hi_lb,
                                          z3_lb=z3_lb, hi_ub=hi_ub, mat_ub=mat_ub, gap_hi=gap_hi, gap_mat=gap_mat))
+    limits = {}
+    for rec in frontier_numbers:
+        lb = max(rec[k] for k in ("nat_lb", "cp_lb", "hi_lb", "z3_lb"))
+        ub = min(rec["hi_ub"], rec["mat_ub"])
+        limits[rec["seed"], rec["cap"]] = (lb, ub, rec["mat_ub"])
+    intervals = []
+    for seed in seeds_fr:
+        a, b, _ = limits[seed, 60]
+        c, d, m = limits[seed, 180]
+        intervals.append(rf"{seed} & $[{a},{b}]$ & $[{c},{d}]$ & {d-c} & {100*(d-c)/c:.2f}\% & {m}\\")
     manuscript_table(
-        "tab4_frontier", "frontier", r"Bounds on maximum retention for $u=3{,}000$",
-        "rrrrrrrrcr",
-        r" & & \multicolumn{4}{c}{Lower bounds} & \multicolumn{2}{c}{Upper bounds} & & \\"
-        r"\cmidrule(lr){3-6}\cmidrule(lr){7-8}"
-        r"Seed & Limit (s) & USN & CP & HiGHS & Z3 & HiGHS & Match & Interval & Gap",
-        frontier_rows,
-        r"Each row combines five separate runs on the same connected incidence instance. "
-        r"All methods work on the same residual graph. USN gives a lifted incumbent. All lower bounds pass the event check. "
-        r"CP-SAT and HiGHS use odd-cycle cuts. The interval uses the best bounds. "
-        r"Gaps subtract the best lower bound from the HiGHS dual bound and, in parentheses, "
-        r"the doubled-graph matching bound. Table~\ref{tab:si-s5} includes both batches.", sep=1.5,
+        "tab4_frontier", "frontier", r"Bounds on retained owners for the three incidence orders with $u=3{,}000$",
+        "rccrrr",
+        r"Seed & 60 s & 180 s & Gap & Gap (\%) & Matching UB",
+        intervals,
+        r"Each interval combines five runs at the indicated limit. Absolute and relative gaps use the 180~s "
+        r"endpoints and the feasible lower bound as denominator. The matching upper bound (UB) is separately "
+        r"verifiable (Table~\ref{tab:si-s5}).", sep=2,
     )
     summary["table4_frontier"] = frontier_numbers
-    summary["table3_frontier"] = frontier_numbers  # Previous archive schema.
 
     # Table 5 separates the shared layouts from their additional scaled copies.
     def decided(records):
@@ -403,7 +419,7 @@ def main():
                 by_regime[key] = {rg: decided([r for r in sample if r["regime"] == rg]) for rg in ("R4", "R5")}
         spatial_rows.append(" & ".join(cells) + r"\\")
     manuscript_table(
-        "tab5_spatial", "s3-coverage", "Strict spatial decisions and total capped time in S3",
+        "tab5_spatial", "s3-coverage", "Strict coverage and cumulative capped time for locked placement in S3",
         "lccccc",
         rf" & \multicolumn{{3}}{{c}}{{Shared layouts ($n={len(common)}$)}} & "
         rf"\multicolumn{{2}}{{c}}{{With scaled copies ($n={len(extended)}$)}}\\"
@@ -416,9 +432,9 @@ def main():
         r"A dash marks an untested method.", sep=1.4,
     )
     summary["table5_spatial"] = spatial_numbers
-    summary["table4_s3"] = by_regime  # Previous archive schema.
+    summary["table_s15_by_regime"] = by_regime
 
-    # Retain the former n80_s1 comparison in Table S19 and the machine-readable output.
+    # Table S19. Performance on the 80-owner handoff, seed 1.
     s1_case = "random_handoff_n80_s1"
     shas_s1 = {r["model_sha256"] for r in s3 + s4b if r["case_id"] == s1_case}
     assert len(shas_s1) == 1
@@ -438,10 +454,10 @@ def main():
             st180 = r180["status"]
             t180 = float(r180["seconds"]) if st180 in ("YES", "NO") else float(r180["cap_s"])
             t5_nums[f"{bk}_{m}"] = {"30s": s30, "180s_status": st180, "180s_s": t180}
-    summary["table5_s4b_n80_s1"] = t5_nums
+    summary["table_s19_s4b_n80_s1"] = t5_nums
 
     # =========================================================================
-    # APPENDIX D: Independently verified 15-owner area core (n80_s0)
+    # Table S21. Independently verified 15-owner area core (n80_s0)
     # =========================================================================
     core_s0 = next(x for x in cores["by_case"] if x["case_id"] == "random_handoff_n80_s0")
     owners_s0 = core_s0["owners"]
@@ -482,7 +498,7 @@ def main():
     blocks = mdl["blocks"]
     del_peak = {sd["deleted"]: int(sd["minimum_peak_area"]) for sd in core_s0["each_single_deletion"]}
     order_pos = {o: idx + 1 for idx, o in enumerate(core_s0["whole"]["attaining_release_order"])}
-    rows_t6 = []
+    rows_s21 = []
     for h, o in enumerate(owners_s0):
         area_o = int(blocks[o]["width"]) * int(blocks[o]["height"])
         c_mask = 0
@@ -493,18 +509,47 @@ def main():
                 c_mask |= (1 << h2)
             if any((rel_anc >> e_i) & 1 for e_i in entry_idxs[o2]):
                 d_mask |= (1 << h2)
-        rows_t6.append(f"{o} & {area_o} & \\texttt{{{c_mask:04X}}} & \\texttt{{{d_mask:04X}}} & {del_peak[o]} & {order_pos[o]}\\\\")
+        rows_s21.append(f"{o} & {area_o} & \\texttt{{{c_mask:04X}}} & \\texttt{{{d_mask:04X}}} & {del_peak[o]} & {order_pos[o]}\\\\")
 
     manuscript_table(
-        "tab6_appendix_d_core", "core", "A minimal area obstruction with fifteen owners",
+        "si_S21", "si-s21", "An inclusion-minimal area obstruction on the 80-owner handoff, seed 0",
         "rrllrr", r"Owner $j$ & Area & $C(j)$ & $D(j)$ & Peak without $j$ & Release step",
-        rows_t6,
+        rows_s21,
         rf"For \texttt{{random\_handoff\_n80\_s0}}, the $4\times3$ and $3\times2$ bays have total area "
         rf"{core_s0['capacity']}. The minimum peak over {fmt_num(core_s0['whole']['ideals'])} release ideals "
         rf"is {core_s0['whole']['minimum_peak_area']}. Row $h$ (starting at zero) gives bit $2^h$ "
         r"in both hexadecimal masks. The final column gives a release order that attains the minimum.",
     )
 
+    # Independent proof after the timed study.
+    sys.path.insert(0, ROOT)
+    from verify_geometry import handoff, SUBSET
+    with gzip.open(os.path.join(SP_DIR, "inputs.json.gz")) as f:
+        seed1, = (c for c in json.load(f) if c["case_id"]=="random_handoff_n80_s1")
+    dims, pred, need, layer, steps = handoff(seed1)
+    assert len(layer) == len(steps)+1
+    progress = [rf"{k+1} & {layer[k]} & {sum(row)} & {row[0]} & {row[1]} & {row[2]} & {layer[k+1]}\\"
+                for k, row in enumerate(steps)]
+    manuscript_table(
+        "tab6_transitions", "states", "A 13-owner packing obstruction on the 80-owner handoff, seed 1",
+        "rrrrrrr", r"Release & Start sets & Arcs & Area & Shape & Passed & End sets", progress,
+        r"Area counts arcs exceeding capacity. Shape counts further failures under free repacking. "
+        r"Several arcs can reach the same set. This post hoc check drops owners 52 and 72 from Table~\ref{tab:si-s22}.",
+    )
+    masks = [rf"{i} & $ {dims[h][0]}\times{dims[h][1]}$ & \texttt{{{pred[h]:04X}}} & \texttt{{{need[h]:04X}}}\\"
+             for h, i in enumerate(SUBSET)]
+    manuscript_table(
+        "si_S22", "si-s22", "Release predecessors and admissions for the area-tight 80-owner handoff, seed 1",
+        "rcll", r"Owner $j$ & Width $\times$ height & $C(j)$ & $D(j)$", masks,
+        r"Bit $h$ denotes row $h$ counted from zero, with the least significant bit first. "
+        r"Ancestry is computed before projection. The bays measure $6\times2$ and $3\times3$. "
+        r"All fifteen owners are initially unstarted. All rows together give a lower bound of 21 on the scalar peak. Removing the rows for owners 52 and 72 and their bits leaves an inclusion-minimal obstruction for the packing test.",
+    )
+    summary["shape_certificate"] = dict(
+        table_s22_owners=SUBSET,
+        owners=[i for i in SUBSET if i not in {52, 72}],
+        layers=layer, transitions=steps, transition_columns=["area", "shape", "pass"],
+    )
     # --- S1: Run counts and execution environment ---
     s1_rows = [
         ("C0--C3 with controls", fmt_num(plan_comb_main), fmt_num(rec_comb_main), fmt_num(plan_comb_main - rec_comb_main), "Socket 0, 0--23", main_caps_str),
@@ -530,14 +575,23 @@ def main():
     for r in c0:
         c0_grp[(r["family"], int(r["u"]), r["method"])].append(r)
     s2_lines = []
-    for (fam, u, m), rs in sorted(c0_grp.items()):
+    family_name = {"coupled_chain":"Coupled chains", "overlap_cycle":"Overlapping cycles",
+                   "layered_cycles":"Layered cycles", "shared_pressure":"Shared boundaries",
+                   "sparse_pairs":"Sparse pairs", "dense_scc":"Dense SCCs",
+                   "connected_incidence":"Connected incidence"}
+    operator_name = {"R_noSCC_single":"Single", "R_SCC_single":"SCC", "R_full":"Batch",
+                     "Full-Compile":"Full", "Compile_fast":"Pruned"}
+    def rowkey(item):
+        (fam, u, m), _ = item
+        return (fam, u, list(operator_name).index(m))
+    for (fam, u, m), rs in sorted(c0_grp.items(), key=rowkey):
         med_p = median([float(r["primary_s"]) for r in rs])
         med_w = median([float(r["wall_s"]) for r in rs])
         ok = sum(1 for r in rs if r["matched"] == "True")
         assert len({(r["viable_pairs"], r["boundary_filtered_pairs"]) for r in rs}) == 1
         vp = rs[0]["viable_pairs"] if rs[0]["viable_pairs"] not in ("", "0") else "--"
         bf = rs[0]["boundary_filtered_pairs"] if rs[0]["viable_pairs"] not in ("", "0") else "--"
-        s2_lines.append(f"{tex_esc(fam)} & {u} & {tex_esc(m)} & {len(rs)} & {ok}/{len(rs)} & {fmt_s(med_p)} & {fmt_s(med_w)} & {bf} / {vp}\\\\")
+        s2_lines.append(f"{family_name[fam]} & {u} & {operator_name[m]} & {len(rs)} & {ok}/{len(rs)} & {fmt_s(med_p)} & {fmt_s(med_w)} & {bf} / {vp}\\\\")
     supplement_table(
         2, "Screening and compilation times in C0", "lrlrrrrr",
         r"Family & $u$ & Method & Calls & Matches & Op.\ (s) & Wall (s) & Filtered/viable",
@@ -617,7 +671,7 @@ def main():
                 w_ratios[am].append(ex / opt_e)
     s4_lines = []
     for (fam, u), _ in sorted({(r["family"], int(r["u"])): 1 for r in c1_w}.items()):
-        row = [tex_esc(fam), str(u)]
+        row = [family_name[fam], str(u)]
         for m in ("USN-Opt", "HiGHS-MILP", "MaxFlow-2Approx", "LP-Cycle"):
             rs = w_by_fm[(fam, u, m)]
             ok_n = sum(1 for r in rs if r["status"] in ("OPTIMAL", "APPROX"))
@@ -665,28 +719,33 @@ def main():
         s5_lines,
         rf"The first batch (4-m) has {len(c1_fr)-len(fr5)} runs. Adding Z3-Rank gives {len(fr5)} runs in the second (5-m). "
         r"FEASIBLE marks an incumbent without a proof of optimality. CERTIFICATE marks a doubled-graph matching "
-        r"upper bound. LB and UB are lower and upper bounds on retention. The five methods use a common residual formulation. USN-Opt-inc lifts its incumbent. "
-        r"Tri/5c counts triangle and chordless five-cycle cuts. A dash marks an unavailable value.", sep=1.8,
+        r"upper bound. LB and UB are lower and upper bounds on retention. The four searches and the matching bound use the same reduced graph. "
+        r"Tri/5c counts triangle and chordless five-cycle cuts on that graph. A dash marks an unavailable value.", sep=1.8,
     )
 
     # --- S6: C2 Eight paired component ablation comparisons ---
     s6_lines = []
     for item in comb_stats["ablation"]:
         fam = fam_short_map[item["family"]]
-        opt = tex_esc(item["alternative"])
+        opt = {"+unconfined_2nb": "Extra reductions", "-bidir_branch": "Conflict-edge branching",
+               "-deg2_fold": "No folding", "-dep_dom_twin": "No mixed domination/twins",
+               "-gated_nt": "Ungated checks", "-lazy_cache": "Full compilation",
+               "-odd_cycle_bound": "No path/cycle bound", "-pure_kernel": "No graph kernel"}[item["alternative"]]
         n_p = item["n"]
         sf = f"{item['slower']}/{item['faster']}"
         mr = f"{item['median_ratio']:.3f}"
         pf = item.get("p_fraction", f"{item['p']:.4g}")
         hf = item.get("holm_fraction", f"{item['holm_p']:.4g}")
-        s6_lines.append(f"{fam} & \\texttt{{{opt}}} & {n_p} & {sf} & {mr} & {pf} & {hf}\\\\")
+        s6_lines.append(f"{fam} & {opt} & {n_p} & {sf} & {mr} & {pf} & {hf}\\\\")
     supplement_table(
         6, "Effects of changing one USN-Opt option in C2", "llrrccc",
         r"Family & Option change & $n$ & Slower/faster & Median ratio & Exact $p$ & Holm $p$", s6_lines,
         r"CI denotes connected incidence and DS dense strongly connected components. Pair the variant and "
         r"default on each of $n$ inputs using the median of three runs capped at 20~s. "
         r"A ratio above one means the variant took longer. The two-sided Wilcoxon signed-rank test uses "
-        r"paired time differences. Holm adjustment covers eight comparisons per family. Disabling lazy handling also bypasses the principal test. Removing the NT gate retains the checks.", sep=3.5,
+        r"paired time differences. Holm adjustment covers eight comparisons per family. Full compilation skips on-demand probes but still tests the single-exclusion closures. Ungated checks lift the frequency limit on bounding and fixing. Extra reductions enable unconfined vertices and mirror branching. "
+        r"Edge branching and mixed domination/twins act outside the pure graph solver. In CI both changes "
+        r"left the search counters and selected sets unchanged in all repetitions.", sep=2.1,
     )
 
     # --- S7: C2 Full conflict-clique parameter grid (24 cells x 5 solvers) ---
@@ -752,7 +811,8 @@ def main():
         rs = st_grp[m]
         ok = sum(1 for r in rs if r["status"] == "OPTIMAL")
         med_t = median([float(r["wall_s"]) if r["status"] == "OPTIMAL" else float(r["cap"]) for r in rs])
-        s9_lines.append(rf"Added conflicts & {tex_esc(m)} & {ok}/{len(rs)} & {fmt_s(med_t)}\\")
+        m_label = "No-H" if m.endswith("conflict_horn_fp") else tex_esc(m)
+        s9_lines.append(rf"Extra requirement & {m_label} & {ok}/{len(rs)} & {fmt_s(med_t)}\\")
     cr_checks = comb_audit.get("cross_realization", [])
     n_cross = len(cr_checks)
     n_cross_ok = sum(1 for x in cr_checks if x.get("match"))
@@ -761,9 +821,9 @@ def main():
         rf"Two realizations & {tex_esc(cr_short)} & {n_cross_ok}/{n_cross} ({cr_opt}/{len(cr_rows)}) & --\\"
     )
     supplement_table(
-        9, "Added conflicts and equivalent event orders in C3", "llcc",
+        9, "Additional literal requirements and equivalent event orders in C3", "llcc",
         r"Check & Method & Successes & Median (s)", s9_lines,
-        rf"The first {len(c3_ms)} rows count proofs on {len(st_grp[c3_ms[0]])} instances with added conflicts. "
+        rf"The first {len(c3_ms)} rows count proofs on {len(st_grp[c3_ms[0]])} instances with extra implications. "
         r"Times charge 20~s per unproved run. The final row counts agreements across two realizations "
         r"of each of three formulas on three tasks. The three methods are CP-SAT-Conflict, HiGHS-MILP "
         r"and USN-Opt. Parentheses give proofs across individual runs.", sep=2.2,
@@ -782,7 +842,7 @@ def main():
         (r"C0 window-mask / compile-digest matches", f"{c0_win_ok}/{len(c0_win)}, {c0_cmp_ok}/{len(c0_cmp)} ({comb_audit['c0_matches']}/{comb_audit['c0_rows']})"),
         ("C0 implementation counters checked", fmt_num(comb_audit["c0_shared_native_counters_checked"])),
         ("Returned optimization witnesses independently verified", fmt_num(comb_audit["event_witnesses"])),
-        ("Distinct (input, witness) combinations audited", fmt_num(comb_audit["distinct_event_witnesses"])),
+        ("Distinct pairs of registered case ID and selected set", fmt_num(comb_audit["distinct_event_witnesses"])),
         ("Event-level feasibility violations / objective errors", f"{count_val(comb_audit['event_violations'])} / {count_val(comb_audit['objective_reconstruction_errors'])}"),
         ("Groups compared across methods / solver families", f"{fmt_num(comb_audit['cross_solver_groups'])} / {fmt_num(comb_audit['independent_solver_family_groups'])}"),
         ("Cross-solver conflicts / oracle mismatches / run errors", f"{count_val(comb_audit['conflicts'])} / {count_val(comb_audit['oracle_mismatches'])} / {count_val(comb_audit['run_errors'])}"),
@@ -796,7 +856,7 @@ def main():
 
     # --- S11: Spatial S1 scaling & paired TG/USN ratios ---
     s1_lines = []
-    for bk in ("CP", "Z3", "HiGHS-MILP"):
+    for bk in ("CP", "HiGHS-MILP", "Z3"):
         for rg in ("R1", "R2", "R3"):
             sub = [r for r in s1 if r["backend"] == bk and r["regime"] == rg]
             def med_and_cov(m):
@@ -859,12 +919,13 @@ def main():
         bad_pairs = sum(len(x["adjacent_disjoint_failed_pairs"]) if isinstance(x["adjacent_disjoint_failed_pairs"], list) else int(x["adjacent_disjoint_failed_pairs"]) for x in sub)
         mut_pairs = sum(len(x["mutual"]) if isinstance(x["mutual"], list) else int(x["mutual"]) for x in sub)
         zero_whole = f"{z_red}/{len(z_sub)}" if z_sub else "--"
-        s13_lines.append(f"{cohort} & {len(sub)} & {wr_med:.1f} & {sr_med:.1f} & {n_red}/{len(sub)} & {zero_whole} & {mut_pairs}/{bad_pairs}\\\\")
+        q_red = sum(int(x["q_subblock"]) < int(x["q_full"]) for x in sub)
+        s13_lines.append(f"{cohort} & {len(sub)} & {wr_med:.1f} & {sr_med:.1f} & {n_red}/{len(sub)} & {q_red}/{len(sub)} & {zero_whole} & {mut_pairs}/{bad_pairs}\\\\")
     supplement_table(
-        13, "Event ranks and mutual repair under sub-block contraction in S3", "lrrrrrr",
-        r"Layouts & Inputs & Whole & Sub-block & Lower rank & No whole & Repaired pairs", s13_lines,
-        r"Whole and sub-block columns give median event ranks. Lower rank counts improvements. "
-        r"No whole counts inputs with unstarted owners but no whole contraction. A dash means no such input. "
+        13, "Event ranks and mutual repair under sub-block contraction in S3", "lrrrrrrr",
+        r"Layouts & Inputs & Whole & Partial & Fewer ranks & Lower $q$ & No whole & Repaired", s13_lines,
+        r"Whole and Partial give median rank counts. Fewer ranks and Lower $q$ count layouts where sub-blocks reduce the rank count and the number of persistent placements, respectively. "
+        r"No whole gives the fraction with fewer ranks among layouts with unstarted owners but no whole contraction. A dash means no such input. "
         r"Repaired pairs pass jointly among adjacent disjoint pairs that fail individually. "
         r"R4 includes each native layout and one copy scaled by $2^{80}$.", sep=2.8,
     )
@@ -874,7 +935,9 @@ def main():
     for r in sp_csv:
         s14_grp[(r["regime"], int(r["n"]))].append(r)
     s14_lines = []
-    for (rg, n_v), rs in sorted(s14_grp.items()):
+    s14_groups = sorted(s14_grp.items())
+    s14_groups.append((("R5", "All"), [r for r in sp_csv if r["regime"] == "R5"]))
+    for (rg, n_v), rs in s14_groups:
         qs = [f"{median([float(r[c]) for r in rs]):.1f}" for c in ("q_0", "q_1", "q_2", "q_4", "q_8", "q_16", "q_esn")]
         s14_lines.append(f"{rg} & {n_v} & {len(rs)} & " + " & ".join(qs) + r"\\")
     supplement_table(
@@ -882,7 +945,7 @@ def main():
         r"Regime & $N$ & Inputs & $q_0$ & $q_1$ & $q_2$ & $q_4$ & $q_8$ & $q_{16}$ & $q_{\ESN}$",
         s14_lines,
         r"For a budget of $b$ edges, $q_b$ uses greedy additions and exact selection on each resulting order. "
-        r"The final column gives the independently verified optimum under existential normalization.", sep=4,
+        r"The final column gives the exact existential optimum. The last row pools all R5 layouts.", sep=4,
     )
 
     # --- S15: Spatial S3 primal-dual coverage & common 64-input comparison ---
@@ -967,16 +1030,22 @@ def main():
         assert max_del <= cap
         n_id = int(item["whole"]["ideals"])
         def fmt_big(v: int) -> str:
-            return f"{v:.2e}" if v > 10**9 else str(v)
+            if v >= 2**160:
+                quotient, remainder = divmod(v, 2**160)
+                assert not remainder and short_cid.endswith("s2p80")
+                return "$" + (str(quotient) if quotient > 1 else "") + "B$"
+            if v >= 2**84:
+                assert cid == "audit_big_0" and 0 <= v - 2**84 < 10
+                return "$A+" + str(v - 2**84) + "$"
+            return str(v)
         s17_lines.append(f"{item['regime']} & \\texttt{{{tex_esc(short_cid)}}} & {len(item['owners'])} & {fmt_big(pk)} & {fmt_big(cap)} & +{fmt_big(ex)} & {fmt_big(max_del)} & {fmt_num(n_id)}\\\\")
     supplement_table(
         17, "Inclusion-minimal area obstructions on frozen layouts", "llrrrrrr",
         r"Regime & Layout & $|C_0|$ & Peak & Capacity & Excess & Max del. & Ideals",
         s17_lines,
         rf"Each of the {len(s17_lines)} cores has a minimum peak above capacity. Max del.\ is the largest minimum "
-        r"peak after deleting any one owner. All checks use exact integers. Large values are rounded for display, "
-        r"so \texttt{audit\_big\_0} has exact excess 1 even though peak and capacity look equal. "
-        r"Suffixes s1 and s2p80 in R4 denote native and $2^{80}$ scales.", sep=2,
+        r"peak after deleting any one owner. For exact values put $A=2^{84}$ and $B=2^{160}$. "
+        r"Suffixes s1 and s2p80 in R4 denote native dimensions and lengths scaled by $2^{80}$, respectively.", sep=3.1,
     )
 
     # --- S18: S4a bay widths and commitment budgets ---
@@ -1070,13 +1139,11 @@ def main():
         m_pre = re.search(r"Ran (\d+) tests in [\d.]+s\s+OK", proc.stderr + "\n" + proc.stdout)
         assert m_pre is not None, "Could not verify deadline unit tests via test_dual_deadline.py"
         n_pre_tests = int(m_pre.group(1))
-    public_manifest = os.path.join(os.path.dirname(SP_DIR), "SHA256SUMS")
-    file_note = r"SHA-256 checks cover 5,271 files in the original spatial archive."
-    if os.path.isfile(public_manifest):
-        with open(public_manifest) as f:
-            public_count = sum(line.split(None, 1)[1].startswith("spatial/") for line in f if line.strip())
-        if public_count:
-            file_note += rf" The separate public manifest lists {fmt_num(public_count)} files under \texttt{{spatial/}}."
+    file_note = (
+        r"Each positive call is checked on its original events and initial state. "
+        r"The separate area checks do not count as timed solver calls. "
+        r"Definitive answers are compared on identical layouts, including the width setting."
+    )
     s20_rows = [
         (r"Frozen spatial inputs (incl.\ 39 BFS controls)", fmt_num(sp_audit["frozen_inputs"])),
         ("Standalone release-ideal area screen (frozen / S4a)", f"{sp_audit['frozen_inputs']} / {len(s4a)}"),
@@ -1094,6 +1161,40 @@ def main():
         r"Check & Result", [rf"{a} & {b}\\" for a, b in s20_rows],
         file_note, sep=4,
     )
+
+    # Table S23 is independent of timed throughput and coverage.
+    proof = read_csv(os.path.join(HERE, "widths", "thresholds.csv"))
+    assert len(proof) == 14 and {r["base_id"] for r in proof} == {r["base_id"] for r in s4a}
+    certificate_rows = []
+    for r in proof:
+        name = (r["base_id"].replace("e23_forced_co_residence", "Forced")
+                .replace("e23_fragmented_locked", "Split").replace("random_handoff", "Handoff")
+                .replace("shipyard", "Yard").replace("_scale1", "").replace("_tight", "")
+                .replace("_n", " ").replace("_", "/"))
+        edge = str(int(r["bay"])+1) + r["edge"][0].upper()
+        w = int(r["base_width"])
+        no = int(r["rejected_width"])
+        yes = w + int(r["threshold"]) if r["threshold"] != "none" else None
+        assert yes is None or yes == no+1 >= int(r["area_width"])
+        proof_type = {"area": "Area", "joint": "Set", "repacking": "Shape", "two loads": "Loads"}[r["reason"]]
+        count = r["actions"] or "--"
+        if r["schedule"] == "post hoc":
+            count += r"$^{*}$"
+        certificate_rows.append(
+            rf"{name} & {edge} & {w} & {r['peak']} & {r['area_width']} & {no} & {yes or '--'} & "
+            rf"{proof_type} & {r['charges']} & {count}\\")
+    manuscript_table(
+        "si_S23", "si-s23", "Minimum widths under a single moving boundary",
+        "lcrrrrrlrr", r"Layout & Edge & $W_0$ & $P$ & $W_A$ & NO & YES & Proof & $|M|$ & Steps",
+        certificate_rows,
+        r"The bay number starts at one. L and R designate its left and right edges. $W_0$ is the original "
+        r"width, $P$ the full minimum peak area and $W_A$ the width bound from area and resident containment. "
+        r"NO gives the last infeasible width and YES the first feasible width. A dash means that no width "
+        r"works on the chosen edge. Proof and $|M|$ identify the rejection test and the "
+        r"number charged. Steps count the original actions replayed at YES. A star marks a new schedule. "
+        r"Only the original trials enter Table~\ref{tab:si-s18}.", sep=2.1,
+    )
+    summary["single_boundary_certificates"] = proof
 
     # Save machine-readable summary for prose verification
     summary["comb_audit"] = {
@@ -1114,7 +1215,7 @@ def main():
     }
     with open(os.path.join(TAB_DIR, "anor_numbers.json"), "w") as f:
         json.dump(summary, f, indent=2)
-    print("GENERATED 4 NUMERICAL MAIN TABLES + D1 + 20 SUPPLEMENT TABLES + anor_numbers.json SUCCESSFULLY!")
+    print("GENERATED 5 NUMERICAL MAIN TABLES + 23 SUPPLEMENT TABLES + anor_numbers.json SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

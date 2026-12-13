@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the examples in Figures 1-4 and 6-8 with Python 3.9+ (standard library).
+"""Verify the examples in the text, Table 3 and Figures 1, 2, 5, 7, 8 and 10 with Python 3.9+ (standard library).
 
 Run python3 verify_examples.py [--root ARTIFACT_DIR] or call main(root).
 The artifact directory contains combinatorial/ and spatial/. No solver is run.
@@ -85,6 +85,10 @@ def check_orders():
     check(len(crossed), 4, "Crossed-entry extensions")
     joint = sum(any(placements(p, edges, "AB")) for p in crossed.values())
     check(joint, 0, "Crossed-entry conflict")
+    variant, arcs = extensions("PIT", [("cP", "cI"), ("sI", "sT")])
+    check(len(variant), 19, "Reduced three-chain order")
+    for chosen, total in (("P",19), ("I",9), ("T",19), ("PI",15), ("IT",15), ("PT",19), ("PIT",18)):
+        check(sum(any(placements(p, arcs, chosen)) for p in variant.values()), total, chosen)
     summary = ", ".join(f"{s} {n}/{len(orders)}" for s, n in counts.items())
     print(f"Figures 1-2: {summary}. Crossed pair {joint}/{len(crossed)}.")
 
@@ -109,7 +113,7 @@ def check_proofs(comb):
     for method, values in totals.items():
         check(len(values), 25, f"C1 {method} inputs")
         check((sum(values), values.count(3)), expected[method], f"C1 {method} proofs")
-        print(f"Figure 3 C1 {method}: {sum(values)}/75 runs, {values.count(3)}/25 inputs")
+        print(f"Table 3 C1 {method}: {sum(values)}/75 runs, {values.count(3)}/25 inputs")
 
     # Match controls by generation parameters, not by their different case names.
     plain = {"USN-Opt": 86, "USN-Opt-v2": 53, "HiGHS-MILP": 100,
@@ -133,7 +137,7 @@ def check_proofs(comb):
     for method, count in plain.items():
         result = proofs[method, "plain"], proofs[method, "unary"]
         check(result, (count, 100), f"C3 {method} compiled max")
-        print(f"Figure 3 C3 {method}: plain {result[0]}/100, unary {result[1]}/100")
+        print(f"Table 3 C3 {method}: plain {result[0]}/100, unary {result[1]}/100")
 
 
 def check_fallback(spatial):
@@ -152,7 +156,7 @@ def check_fallback(spatial):
             check(json.loads(r["stage_outcomes"]), stages, f"{name} ledger")
             check((raw["q"], raw["status"], raw["audited"]), (q, "YES", True), name)
             check((int(r["q"]), r["status"], r["audited"]), (q, "YES", "True"), name)
-        print(f"Figure 6 CP {case}, q={q}: probe NO, original YES, audited 3/3")
+        print(f"Figure 7 CP {case}, q={q}: probe NO, original YES, audited 3/3")
 
 
 def check_scaling(spatial):
@@ -202,7 +206,7 @@ def check_scaling(spatial):
             check(round(median(values), 2), target, f"S1 {regime} {backend} median ratio")
             check(timeouts[regime, backend], unknown, f"S1 {regime} {backend} TG timeouts")
         summary = ", ".join(f"{b} {median(ratios[regime, b]):.2f}" for b in backends)
-        print(f"Figure 7 {regime}: median q {pair[0]:g} -> {pair[1]:g}, TG/USN {summary}")
+        print(f"Figure 8 {regime}: median q {pair[0]:g} -> {pair[1]:g}, TG/USN {summary}")
 
 
 def check_widths(spatial):
@@ -251,11 +255,11 @@ def check_widths(spatial):
     check(bounds, {"random_handoff_n80_s0": (1, 3)}, "S4a two-sided bounds")
     check(changes, {("random_handoff_n80_s0", -2): budgets[:-1]}, "S4a q changes vs baseline")
     for base, (width, area, _) in sorted(exact.items()):
-        print(f"Figure 8 {base}: threshold +{width}, area +{area}")
+        print(f"Figure 10, timed grid {base}: threshold +{width}, area +{area}")
     for base, (lo, hi) in bounds.items():
-        print(f"Figure 8 {base}: threshold in [{lo}, {hi}].")
-    print(f"Figure 8 one-sided bounds: {len(by_layout) - len(exact) - len(bounds)}")
-    print("Figure 8 q: baseline and +1 agree for 14/14 layouts at 0,1,2,4,8,16 and ESN.")
+        print(f"Figure 10, timed grid {base}: threshold in [{lo}, {hi}].")
+    print(f"Figure 10, timed one-sided bounds: {len(by_layout) - len(exact) - len(bounds)}")
+    print("Figure 10 q: baseline and +1 agree for 14/14 layouts at 0,1,2,4,8,16 and ESN.")
     print("Across all widths, only random_handoff_n80_s0 at -2 differs (finite budgets).")
 
 
@@ -298,7 +302,7 @@ def check_ablation(comb):
         for i, (p, m) in enumerate(sorted(tests)):
             adjusted = max(adjusted, min(1, p * (len(tests) - i)))
             check(reports[family, m]["holm_p"], adjusted, m)
-        print(f"Figure 4 {family}: {len(cases)} paired inputs and {len(tests)} Holm tests")
+        print(f"Figure 5 {family}: {len(cases)} paired inputs and {len(tests)} Holm tests")
 
 
 def main(root):

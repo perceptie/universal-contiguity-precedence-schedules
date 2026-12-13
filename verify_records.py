@@ -8,7 +8,7 @@ import csv
 import gzip
 import hashlib
 import json
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 
 
@@ -159,13 +159,134 @@ def check_history(rows, ledger):
     require(not inputs and ledger["matched"] == ledger["inputs"], "Incomplete historical comparison")
 
 
+def incidence_residual(raw):
+    """Independently reduce the three 3,000-owner incidence orders of Table S5.
+
+    The generator uses three consecutive events per owner. The proper entry
+    links into each private pair identify the two heads of one projected edge.
+    The last job is the excluded boundary. This is not a general graph parser.
+    """
+    u = len(raw["candidates"])
+    links = [(i // 3, j // 3) for i, j in raw["declared"]
+             if i % 3 == j % 3 == 0 and i < 3 * (u - 1)]
+    m = len(links) // 2
+    n = u - 2 * m - 1
+    heads = {j: i for i, j in links}
+    require(len(links) == 2 * m and set(heads) == set(range(n, n + 2 * m)), "Pair indexing")
+    adj = {v: set() for v in range(n)}
+    for i in range(n, n + 2 * m, 2):
+        a, b = heads[i], heads[i + 1]
+        require(a != b and a not in adj[b], "Not a simple projected graph")
+        adj[a].add(b)
+        adj[b].add(a)
+    require((n, m) == (599, 1200), "Unexpected projected size")
+    credit = m
+
+    def remove(v):
+        for a in adj.pop(v):
+            adj[a].remove(v)
+
+    while True:
+        changed = False
+        for v in sorted(adj):
+            if v not in adj or len(adj[v]) > 2:
+                continue
+            changed = True
+            credit += 1
+            if len(adj[v]) == 2:
+                a, b = adj[v]
+                if b not in adj[a]:
+                    # Keep the old label of the centre for the proxy.
+                    links = (adj[a] | adj[b]) - {v}
+                    remove(a)
+                    remove(b)
+                    for other in links:
+                        adj[v].add(other)
+                        adj[other].add(v)
+                    continue
+            for w in list(adj[v]):
+                remove(w)
+            remove(v)
+        if changed:
+            continue
+        # A neighbour with smaller closed neighbourhood dominates v.
+        for v in sorted(adj):
+            if any((adj[w] - {v}) <= adj[v] for w in adj[v]):
+                remove(v)
+                break
+        else:
+            break
+    return adj, credit
+
+
+def count_cuts(adj):
+    """Enumerate each triangle and induced pentagon once, with smallest vertex first."""
+    tri = five = 0
+    for a, neighbors in adj.items():
+        for b in neighbors:
+            if b <= a:
+                continue
+            tri += sum(c > b for c in neighbors & adj[b])
+            for c in adj[b] - neighbors:
+                if c <= a:
+                    continue
+                for d in adj[c] - neighbors - adj[b]:
+                    if d <= a:
+                        continue
+                    five += sum(e > b for e in (adj[d] & neighbors) - adj[b] - adj[c])
+    return tri, five
+
+
+def check_partition(row, adj, credit):
+    ids = sorted(adj)
+    cert, stats = row["certificate"], row["stats"]
+    require((credit, len(ids), sum(map(len, adj.values())) // 2) ==
+            (stats["offset"], stats["core_n"], stats["edges"]), "Incorrect graph or offset")
+    parts = cert["partition"]
+    require(sorted(i for part in parts for i in part["nodes"]) == list(range(len(ids))),
+            "Incomplete or overlapping partition")
+    value = 0
+    for part in parts:
+        vertices = [ids[i] for i in part["nodes"]]
+        edges = list(zip(vertices, vertices[1:]))
+        if part["cycle"]:
+            edges.append((vertices[-1], vertices[0]))
+        require(vertices and all(b in adj[a] for a, b in edges), "Missing path or cycle edge")
+        bound = (len(vertices) + int(not part["cycle"])) // 2
+        require(part["ub"] == bound, "Component bound")
+        value += bound
+    require(value == cert["core_upper"] and value + credit == cert["original_upper"] == row["upper"],
+            "Invalid lifted bound")
+
+
 def check_frontier(base, expected):
+    graphs = {}
+    bounds = cuts = 0
     intervals = defaultdict(list)
     for row in read(base / "c1_frontier.json"):
+        case = row["case"]
+        if case not in graphs:
+            src = base / "inputs" / (case + ".json.gz")
+            data = gzip.decompress(src.read_bytes())
+            require(hashlib.sha256(data).hexdigest() == row["input_sha256"], "Incidence order digest")
+            adj, credit = incidence_residual(json.loads(data)["raw"])
+            graphs[case] = (adj, credit, count_cuts(adj))
+        adj, credit, counts = graphs[case]
+        if row["status"] == "CERTIFICATE":
+            check_partition(row, adj, credit)
+            bounds += 1
+        stats = row.get("stats", {})
+        if "triangles" in stats:
+            require((stats["triangles"], stats["chordless_five"]) == counts, "Cut counts")
+            cuts += 1
+        if "core_lower" in stats:
+            require(stats["core_lower"] + credit == row["objective"], "Incumbent offset")
         key = row["job_id"]
         require(row == expected.pop(key, None), f"Frontier export mismatch for {key}")
         if row["suite"] == "frontier_five":
             intervals[row["seed"], row["cap"]].append(row)
+    require((len(graphs), bounds, cuts) == (3, 12, 24), "Not all residual graphs checked")
+    print(f"Rebuilt {len(graphs)} pre-branch graphs, checked {bounds} partitions and {cuts} cut counts.")
     require(not expected and len(intervals) == 6, "Incomplete frontier results")
     for group, rows in sorted(intervals.items()):
         require(len(rows) == len({r["method"] for r in rows}) == 5, f"Methods for {group}")
@@ -175,8 +296,111 @@ def check_frontier(base, expected):
         print(f"Five methods, seed {group[0]}, {group[1]} s: [{lower:g}, {upper:g}]")
 
 
+def verify_unary_cases(cases, filename):
+    """Closed-form check of the unary controls, independent of the solvers."""
+    optimum = {}
+    for key, spec in cases.items():
+        if spec.get("kind") not in {"unary", "unary-gated"}:
+            continue
+        v = spec["v"]
+        last = Counter()
+        for clause in spec["formula"]:
+            require(len(clause) == 3 and list(clause) == sorted(clause, key=abs),
+                    "Unexpected literal order")
+            last[clause[-1]] += 1
+        all_true = all(not (last[i] and last[-i]) for i in range(1, v + 1))
+        count = sum(max(last[i], last[-i]) for i in range(1, v + 1))
+        optimum[key] = v + 2 * count + int(all_true), int(all_true)
+    calls = Counter()
+    with filename.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            key = row["case"]
+            if key not in optimum:
+                continue
+            best, possible = optimum[key]
+            task = row["task"]
+            require(task in {"max", "root", "nonempty"}, "Unexpected task")
+            require((task == "nonempty") == (cases[key]["kind"] == "unary-gated"),
+                    "Unexpected gate")
+            if row["status"] == "TIMEOUT":
+                require(not row["objective"], "Timeout carries a value")
+                calls["timeout"] += 1
+                continue
+            target = best if task == "max" else possible
+            require(row["status"] == "OPTIMAL" and int(row["objective"]) == target,
+                    key + " unary control")
+            calls[task] += 1
+    require(len(optimum) == 200 and not any(z for _, z in optimum.values()), "Unary case mix")
+    require(calls == dict(max=960, root=960, nonempty=858, timeout=102), "Unary ledger")
+    print(f"Unary controls: {len(optimum)} registered cases, {dict(calls)}")
+
+
+def check_launch(base):
+    # The archived launch hashes precede two documentation-only edits. The
+    # body digests below are from the originals, omitting the first line.
+    body = {
+        "frozen_inputs.py": "a7fc79a012e927b84ed7eaeb28e27523aec5ca4eb1f32755535d14f2d37ef60f",
+        "milp.py": "64286e9312a9887246b9b85cdc2a00f67441172d7302d68a4e2e922b2712edcd",
+    }
+    launch = read(base / "formal_anor_stats.json")["host"]["start"]["source_sha256"]
+    require(len(launch) == 19 and set(body) <= set(launch), "Missing launch digest")
+    for name, digest in launch.items():
+        source = (base / name).read_bytes()
+        if name in body:
+            doc, source = source.split(b"\n", 1)
+            require(doc.startswith(b'"""') and doc.endswith(b'"""'), "Expected a one-line docstring")
+            digest = body[name]
+        require(hashlib.sha256(source).hexdigest() == digest, f"Source differs: {name}")
+    print("Launch provenance checked for 17 full files and 2 bodies after the opening docstring.")
+
+
+def check_matched_c3(ledger):
+    # Separate the intersection of the tracks from the larger compiled grid.
+    cells, hashes = defaultdict(dict), {}
+    with ledger.open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if row["suite"] != "c3":
+                continue
+            case = row["case"], row["kind"], row["task"]
+            key = row["track"], row["method"]
+            pair = row["input_sha256"], row["compiled_sha256"]
+            require(all(pair) and hashes.setdefault(case, pair) == pair, "Mismatched C3 hashes")
+            require(key not in cells[case] and float(row["cap"]) == 20, "C3 track or cap")
+            require(row["status"] in {"OPTIMAL", "TIMEOUT"}, "Unknown C3 outcome")
+            cells[case][key] = int(row["objective"]) if row["status"] == "OPTIMAL" else None
+    counts = Counter()
+    for (_, kind, task), group in cells.items():
+        methods = {m for _, m in group}
+        tracks = {t for t, _ in group}
+        require(len(methods) == 6 and "compiled" in tracks and len(group) == len(tracks) * 6,
+                "Unbalanced C3 group")
+        answers = {v for v in group.values() if v is not None}
+        require(len(answers) == 1, "Conflicting or absent C3 proofs")
+        value = answers.pop()
+        require(any(group["compiled", method] == value for method in methods), "No compiled proof")
+        if "raw" not in tracks:
+            continue
+        if (kind, task) == ("plain", "max"):
+            for key, result in group.items():
+                counts[key] += result is not None
+        elif task in {"root", "nonempty"}:
+            counts[kind, "known", value] += 1
+            if any(group["raw", m] == value for m in methods):
+                counts[kind, "event", value] += 1
+    for method in ("USN-Opt", "HiGHS-MILP", "CP-SAT-Conflict", "Z3-Rank"):
+        require(counts["compiled", method] == 60, "Common compiled proofs")
+        require(counts["raw", method] == (45 if method == "USN-Opt" else 46), "Common raw proofs")
+    for kind in ("plain", "gated", "unary", "unary-gated"):
+        observed = tuple(counts[kind, stage, v] for stage in ("known", "event") for v in (1, 0))
+        expected = (0, 60, 0, 60) if kind.startswith("unary") else (44, 16, 38, 12)
+        require(observed == expected, f"C3 truth composition differs for {kind}")
+    print("Matched C3 track counts and decisions verified on the common inputs.")
+
+
 def main(root):
     base = Path(root) / "combinatorial"
+    check_launch(base)
+    check_matched_c3(base / "c3_dichotomy.csv")
     records, refs, witnesses = load_records(base)
     audit = read(base / "audit_summary.json")
     require(witnesses == audit["event_witnesses"] == 11552, "Witness count")
@@ -185,6 +409,7 @@ def main(root):
         check_history(records.pop(suite), audit["historical"][suite])
     for name, suites in EXPORTS.items():
         check_csv(base / name, {k: r for s in suites for k, r in records.pop(s).items()})
+    verify_unary_cases(read(base / "preregister_anor.json")["cases"], base / "c3_dichotomy.csv")
     check_frontier(base, {**records.pop("frontier"), **records.pop("frontier_five")})
     require(not records, "Unaccounted journal suites")
     print("Matched 13,416 jobs in 27 journals to registration and six CSV files, "

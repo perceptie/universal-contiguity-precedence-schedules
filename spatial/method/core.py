@@ -1,17 +1,13 @@
 """Probe 2. Frozen solver and native maximum-USN API are read-only dependencies."""
-import hashlib
 import json
 import random
 import sys
 from collections import Counter
 from functools import lru_cache
-from pathlib import Path
 from time import perf_counter
 from types import FunctionType
 
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 # Runtime module paths are pinned by bootstrap.py.
 import usn_spatial_solver as frozen
 from usn_opt import Engine
@@ -38,15 +34,10 @@ def atomic(path, data):
 
 @lru_cache(None)
 def cases():
-    rows = []
-    for rg, name in [('R4','pilot'),('R5','scale')]:
-        obj = json.loads((ROOT/'spatial_e2e'/f'{name}_results.json').read_bytes())
-        for c in obj['cases']:
-            if c['regime'] == rg:
-                digest = hashlib.sha256(json.dumps(c['model'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
-                assert digest == c['model_sha256']
-                rows.append(c)
-    assert len(rows) == 112
+    """Return the R4 and R5 models in the distributed input pack."""
+    from bootstrap import inputs
+    rows = [c for c in inputs() if c['regime'] in ('R4', 'R5')]
+    assert len(rows) == len({c['case_id'] for c in rows}) == 112
     return rows
 
 

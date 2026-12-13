@@ -1,34 +1,28 @@
 """Weighted private-sink USN selection and time-budgeted spatial search."""
-import hashlib
-import json
 import random
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
-from pathlib import Path
 from time import perf_counter
 
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-P2 = ROOT / "next_dim/round1/probe2_spectrum"
-P3 = ROOT / "next_dim/round1/probe3_solver_contact"
 # Runtime module paths are pinned by bootstrap.py.
 from core import Instance, DAG, frozen, solve_leaf, esn_graph
 from subblock import partial
 import usn_opt
 from verification import verify, preprocess
-from spatial_benchmarks import cycles, digest
 
 
 def cases():
-    pilot, scale = [json.loads((ROOT / "spatial_e2e" / (f + "_results.json")).read_bytes())["cases"]
-                    for f in ("pilot", "scale")]
-    data = [c for c in pilot if c["regime"] == "R4"]
-    data += [c for c in scale if c["regime"] == "R5" or c["n"] in (60,120,150)]
-    data += [dict(cycles(150, tight), source="frozen generator extension") for tight in (False,True)]
+    """Read the public models, including both 150-owner cycle extensions."""
+    from bootstrap import inputs
+    rows = inputs()
+    data = [c for c in rows if c["regime"] == "R4"]
+    scale = [c for c in rows if c["regime"] == "R5"
+             or (c["regime"] in ("R1", "R2", "R3") and c["n"] in (60, 120, 150))]
+    # The original loader appended the two generated cycle extensions last.
+    data += sorted(scale, key=lambda c: c["regime"] == "R3" and c["n"] == 150)
     assert len(data) == len({c["case_id"] for c in data}) == 130
-    assert all(digest(c["model"]) == c["model_sha256"] for c in data)
     return data
 
 
