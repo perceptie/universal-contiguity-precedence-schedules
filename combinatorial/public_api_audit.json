@@ -1,0 +1,7 @@
+{
+  "raw_weighted": true,
+  "post_timeout_reuse": true,
+  "scoped_switch_restore": true,
+  "compiled_cardinality_root": true,
+  "c_abi": "raw weighted and compiled root ABI checks passed"
+}

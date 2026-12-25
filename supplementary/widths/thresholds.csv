@@ -1,0 +1,15 @@
+base_id,bay,edge,base_width,peak,area_width,rejected_width,reason,charges,threshold,schedule,actions
+shipyard_n60_tight,0,right,7,24,8,7,area,3,1,timed,192
+shipyard_n100_tight,0,right,7,24,8,7,area,3,1,timed,322
+e23_forced_co_residence_n6_r0_scale1,0,left,12,45,6,6,joint,3,-5,post hoc,21
+e23_forced_co_residence_n12_r0_scale1,0,left,12,119,15,14,area,11,3,timed,40
+e23_forced_co_residence_n12_r1_scale1,0,left,12,39,5,5,joint,6,-6,post hoc,37
+e23_fragmented_locked_n6_r0_scale1,0,right,12,44,9,14,joint,3,3,timed,18
+e23_fragmented_locked_n12_r0_scale1,0,right,12,69,9,14,joint,3,3,timed,37
+e23_fragmented_locked_n12_r1_scale1,0,right,12,99,13,18,joint,5,7,post hoc,36
+random_handoff_n40_s0,1,left,6,11,2,3,joint,3,-2,timed,151
+random_handoff_n60_s0,1,right,4,23,9,8,area,15,5,post hoc,234
+random_handoff_n80_s0,0,right,4,20,5,4,area,15,1,post hoc,310
+random_handoff_n80_s1,0,left,6,21,6,6,repacking,13,1,post hoc,331
+random_handoff_n80_s2,0,left,6,34,8,8,two loads,23,3,post hoc,332
+random_handoff_n80_s3,0,right,6,35,10,9,area,22,none,none,
