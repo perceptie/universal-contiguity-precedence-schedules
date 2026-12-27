@@ -1,0 +1,8859 @@
+{
+  "c0_matches": 900,
+  "c0_mismatches": [],
+  "c0_rows": 900,
+  "c0_shared_native_counters_checked": 23490,
+  "conflicts": [],
+  "cross_realization": [
+    {
+      "key": [
+        0,
+        "gated",
+        "nonempty"
+      ],
+      "match": true,
+      "objectives": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": [
+        0,
+        "plain",
+        "root"
+      ],
+      "match": true,
+      "objectives": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": [
+        0,
+        "plain",
+        "max"
+      ],
+      "match": true,
+      "objectives": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "key": [
+        1,
+        "gated",
+        "nonempty"
+      ],
+      "match": true,
+      "objectives": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": [
+        1,
+        "plain",
+        "root"
+      ],
+      "match": true,
+      "objectives": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": [
+        1,
+        "plain",
+        "max"
+      ],
+      "match": true,
+      "objectives": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ]
+    },
+    {
+      "key": [
+        2,
+        "plain",
+        "root"
+      ],
+      "match": true,
+      "objectives": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": [
+        2,
+        "plain",
+        "max"
+      ],
+      "match": true,
+      "objectives": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "key": [
+        2,
+        "gated",
+        "nonempty"
+      ],
+      "match": true,
+      "objectives": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "cross_solver_groups": 1128,
+  "distinct_event_witnesses": 3404,
+  "event_violations": [],
+  "event_witnesses": 11552,
+  "frontier_checks": [
+    {
+      "audited_primals": 14,
+      "best_upper": 1474.0,
+      "case": "connected_incidence-3000-129162147"
+    },
+    {
+      "audited_primals": 14,
+      "best_upper": 1471.0,
+      "case": "connected_incidence-3000-189659715"
+    },
+    {
+      "audited_primals": 14,
+      "best_upper": 1473.0,
+      "case": "connected_incidence-3000-1978783139"
+    }
+  ],
+  "historical": {
+    "audit210": {
+      "inputs": 210,
+      "ledger": [
+        {
+          "case": "audit-187",
+          "expected": 121,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              121
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              121
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              121
+            ]
+          }
+        },
+        {
+          "case": "audit-028",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-172",
+          "expected": 19,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              19
+            ]
+          }
+        },
+        {
+          "case": "audit-056",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-208",
+          "expected": 48,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              48
+            ]
+          }
+        },
+        {
+          "case": "audit-166",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-149",
+          "expected": 19,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              19
+            ]
+          }
+        },
+        {
+          "case": "audit-140",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-000",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-010",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-189",
+          "expected": 127,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              127
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              127
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              127
+            ]
+          }
+        },
+        {
+          "case": "audit-207",
+          "expected": 168,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              168
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              168
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              168
+            ]
+          }
+        },
+        {
+          "case": "audit-090",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-131",
+          "expected": 14,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              14
+            ]
+          }
+        },
+        {
+          "case": "audit-096",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-106",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-094",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-077",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-105",
+          "expected": 14,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              14
+            ]
+          }
+        },
+        {
+          "case": "audit-124",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-035",
+          "expected": 5,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              5
+            ]
+          }
+        },
+        {
+          "case": "audit-127",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-061",
+          "expected": 8,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8
+            ]
+          }
+        },
+        {
+          "case": "audit-054",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-178",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-143",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-079",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "audit-120",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-060",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-171",
+          "expected": 33,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              33
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              33
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              33
+            ]
+          }
+        },
+        {
+          "case": "audit-033",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-088",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-067",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-163",
+          "expected": 19,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              19
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              19
+            ]
+          }
+        },
+        {
+          "case": "audit-064",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-188",
+          "expected": 26,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              26
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              26
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              26
+            ]
+          }
+        },
+        {
+          "case": "audit-134",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-034",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-052",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-184",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-164",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-137",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "audit-008",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-083",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-132",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-123",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-092",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-194",
+          "expected": 21,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              21
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              21
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              21
+            ]
+          }
+        },
+        {
+          "case": "audit-070",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-122",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-025",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-176",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-080",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-200",
+          "expected": 12,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              12
+            ]
+          }
+        },
+        {
+          "case": "audit-101",
+          "expected": 11,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              11
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              11
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              11
+            ]
+          }
+        },
+        {
+          "case": "audit-006",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-046",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-205",
+          "expected": 142,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              142
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              142
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              142
+            ]
+          }
+        },
+        {
+          "case": "audit-186",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-129",
+          "expected": 11,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              11
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              11
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              11
+            ]
+          }
+        },
+        {
+          "case": "audit-142",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-159",
+          "expected": 8,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8
+            ]
+          }
+        },
+        {
+          "case": "audit-029",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-201",
+          "expected": 78,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              78
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              78
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              78
+            ]
+          }
+        },
+        {
+          "case": "audit-030",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-119",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-128",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-113",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-141",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-125",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-170",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-087",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-152",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-103",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-057",
+          "expected": 5,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              5
+            ]
+          }
+        },
+        {
+          "case": "audit-097",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-002",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-110",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-192",
+          "expected": 15,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              15
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              15
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              15
+            ]
+          }
+        },
+        {
+          "case": "audit-209",
+          "expected": 230,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              230
+            ]
+          }
+        },
+        {
+          "case": "audit-005",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-150",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-089",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-081",
+          "expected": 18,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              18
+            ]
+          }
+        },
+        {
+          "case": "audit-139",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-145",
+          "expected": 16,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              16
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              16
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              16
+            ]
+          }
+        },
+        {
+          "case": "audit-144",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-036",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-118",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-071",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-109",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-206",
+          "expected": 39,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              39
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              39
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              39
+            ]
+          }
+        },
+        {
+          "case": "audit-012",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-195",
+          "expected": 135,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              135
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              135
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              135
+            ]
+          }
+        },
+        {
+          "case": "audit-069",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "audit-065",
+          "expected": 12,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              12
+            ]
+          }
+        },
+        {
+          "case": "audit-185",
+          "expected": 52,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              52
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              52
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              52
+            ]
+          }
+        },
+        {
+          "case": "audit-116",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-022",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-160",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-197",
+          "expected": 166,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              166
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              166
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              166
+            ]
+          }
+        },
+        {
+          "case": "audit-039",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-155",
+          "expected": 94,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              94
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              94
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              94
+            ]
+          }
+        },
+        {
+          "case": "audit-018",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-091",
+          "expected": 8,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8
+            ]
+          }
+        },
+        {
+          "case": "audit-095",
+          "expected": 14,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              14
+            ]
+          }
+        },
+        {
+          "case": "audit-093",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-023",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-102",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-168",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-161",
+          "expected": 37,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              37
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              37
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              37
+            ]
+          }
+        },
+        {
+          "case": "audit-024",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-007",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-153",
+          "expected": 18,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              18
+            ]
+          }
+        },
+        {
+          "case": "audit-133",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-190",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-126",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-063",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-037",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-004",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-053",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-082",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-074",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-041",
+          "expected": 16,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              16
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              16
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              16
+            ]
+          }
+        },
+        {
+          "case": "audit-191",
+          "expected": 53,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              53
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              53
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              53
+            ]
+          }
+        },
+        {
+          "case": "audit-042",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-112",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-062",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-059",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-085",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-203",
+          "expected": 131,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              131
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              131
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              131
+            ]
+          }
+        },
+        {
+          "case": "audit-019",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-066",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-130",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-027",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-177",
+          "expected": 20,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              20
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              20
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              20
+            ]
+          }
+        },
+        {
+          "case": "audit-058",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-026",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-147",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-086",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-020",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-175",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "audit-148",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-031",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-136",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-174",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-135",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-075",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-001",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-165",
+          "expected": 26,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              26
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              26
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              26
+            ]
+          }
+        },
+        {
+          "case": "audit-162",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-158",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-108",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-180",
+          "expected": 5,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              5
+            ]
+          }
+        },
+        {
+          "case": "audit-032",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-043",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-204",
+          "expected": 30,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              30
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              30
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              30
+            ]
+          }
+        },
+        {
+          "case": "audit-003",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-098",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-068",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-100",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-107",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-196",
+          "expected": 27,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              27
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              27
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              27
+            ]
+          }
+        },
+        {
+          "case": "audit-202",
+          "expected": 22,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              22
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              22
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              22
+            ]
+          }
+        },
+        {
+          "case": "audit-114",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-021",
+          "expected": 15,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              15
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              15
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              15
+            ]
+          }
+        },
+        {
+          "case": "audit-199",
+          "expected": 192,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              192
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              192
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              192
+            ]
+          }
+        },
+        {
+          "case": "audit-009",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-156",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-076",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-051",
+          "expected": 14,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              14
+            ]
+          }
+        },
+        {
+          "case": "audit-167",
+          "expected": 106,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              106
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              106
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              106
+            ]
+          }
+        },
+        {
+          "case": "audit-182",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-047",
+          "expected": 7,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              7
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              7
+            ]
+          }
+        },
+        {
+          "case": "audit-050",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-040",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-121",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        },
+        {
+          "case": "audit-048",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-104",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-154",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-181",
+          "expected": 12,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              12
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              12
+            ]
+          }
+        },
+        {
+          "case": "audit-099",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-146",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-138",
+          "expected": 1,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1
+            ]
+          }
+        },
+        {
+          "case": "audit-157",
+          "expected": 5,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              5
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              5
+            ]
+          }
+        },
+        {
+          "case": "audit-151",
+          "expected": 18,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              18
+            ]
+          }
+        },
+        {
+          "case": "audit-055",
+          "expected": 13,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              13
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              13
+            ]
+          }
+        },
+        {
+          "case": "audit-014",
+          "expected": 4,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4
+            ]
+          }
+        },
+        {
+          "case": "audit-115",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-169",
+          "expected": 21,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              21
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              21
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              21
+            ]
+          }
+        },
+        {
+          "case": "audit-011",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-084",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-073",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-044",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-111",
+          "expected": 6,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              6
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              6
+            ]
+          }
+        },
+        {
+          "case": "audit-173",
+          "expected": 155,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              155
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              155
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              155
+            ]
+          }
+        },
+        {
+          "case": "audit-013",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-015",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-016",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-183",
+          "expected": 22,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              22
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              22
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              22
+            ]
+          }
+        },
+        {
+          "case": "audit-045",
+          "expected": 10,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10
+            ]
+          }
+        },
+        {
+          "case": "audit-038",
+          "expected": 2,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2
+            ]
+          }
+        },
+        {
+          "case": "audit-193",
+          "expected": 88,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              88
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              88
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              88
+            ]
+          }
+        },
+        {
+          "case": "audit-049",
+          "expected": 14,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              14
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              14
+            ]
+          }
+        },
+        {
+          "case": "audit-117",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "audit-179",
+          "expected": 23,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              23
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              23
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              23
+            ]
+          }
+        },
+        {
+          "case": "audit-078",
+          "expected": 0,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              0
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              0
+            ]
+          }
+        },
+        {
+          "case": "audit-198",
+          "expected": 35,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              35
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              35
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              35
+            ]
+          }
+        },
+        {
+          "case": "audit-072",
+          "expected": 3,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3
+            ]
+          }
+        },
+        {
+          "case": "audit-017",
+          "expected": 9,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9
+            ]
+          }
+        }
+      ],
+      "matched": 210
+    },
+    "audit246": {
+      "inputs": 246,
+      "ledger": [
+        {
+          "case": "coupled_chain-300-936826409",
+          "expected": 150,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              150
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1520219040-w",
+          "expected": 2690,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2690
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2690
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2690
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1000-1559093569",
+          "expected": 563,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              563
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              563
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              563
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-433889818",
+          "expected": 236,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              236
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-1000-1132899093",
+          "expected": 487,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              487
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              487
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              487
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-763456693",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1948984230",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1000-1162051475",
+          "expected": 170,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              170
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              170
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              170
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-600-1197420953",
+          "expected": 290,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              290
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              290
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              290
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-600-1674508197",
+          "expected": 102,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              102
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              102
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              102
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-937982640",
+          "expected": 60,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              60
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-730335043-w",
+          "expected": 9944,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9944
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9944
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9944
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1853977825-w",
+          "expected": 9018,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9018
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9018
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9018
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-100-238514265",
+          "expected": 99,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              99
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-936826409-w",
+          "expected": 9854,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9854
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9854
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9854
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2132283695",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1959209762",
+          "expected": 96,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              96
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              96
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              96
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-600-1648638561",
+          "expected": 599,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              599
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-641615141",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1128547125",
+          "expected": 143,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              143
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              143
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              143
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-600-1018920622",
+          "expected": 300,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              300
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1831586244",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-266999334",
+          "expected": 60,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              60
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-562346096",
+          "expected": 145,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              145
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              145
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              145
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-958406414",
+          "expected": 90,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              90
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              90
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              90
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-177037743",
+          "expected": 219,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              219
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-918173955",
+          "expected": 232,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              232
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-300-1963305421",
+          "expected": 299,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              299
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-5609792",
+          "expected": 48,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              48
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-600-1156513481",
+          "expected": 291,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              291
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1000-828183788",
+          "expected": 176,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              176
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              176
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              176
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-1859245225",
+          "expected": 54,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              54
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              54
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              54
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-35838202",
+          "expected": 232,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              232
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1000-588437700",
+          "expected": 999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              999
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-600-2079699319",
+          "expected": 291,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              291
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1204458696",
+          "expected": 226,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              226
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-2000-1287902471",
+          "expected": 1000,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1000
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1000
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1000
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-2000-574328397",
+          "expected": 1121,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1121
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1121
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1121
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-600-930941815",
+          "expected": 331,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              331
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              331
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              331
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-95069236",
+          "expected": 222,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              222
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1000-1617225085",
+          "expected": 500,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              500
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2003871501",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-131910444",
+          "expected": 60,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              60
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-469459482",
+          "expected": 51,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              51
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              51
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              51
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-123623145-w",
+          "expected": 1498,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1498
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1498
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1498
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1000-481905025",
+          "expected": 999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              999
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1415877273",
+          "expected": 212,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              212
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-143888246-w",
+          "expected": 1521,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1521
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1521
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1521
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1000-317343447",
+          "expected": 999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              999
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1202170714",
+          "expected": 216,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              216
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-785624190",
+          "expected": 186,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              186
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              186
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              186
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-29983494",
+          "expected": 220,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              220
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-361065416",
+          "expected": 150,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              150
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-717624967-w",
+          "expected": 8637,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8637
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8637
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8637
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1726635585",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1000-366969535",
+          "expected": 566,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              566
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              566
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              566
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-438279510",
+          "expected": 113,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              113
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              113
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              113
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1476122478-w",
+          "expected": 4268,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4268
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4268
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4268
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1000-481064731",
+          "expected": 500,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              500
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-898749084",
+          "expected": 239,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              239
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-300-1236691617",
+          "expected": 299,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              299
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-58844509",
+          "expected": 150,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              150
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1493026715",
+          "expected": 232,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              232
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              232
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2105572014",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-56433858-w",
+          "expected": 1529,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1529
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1529
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1529
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-300-612944466",
+          "expected": 299,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              299
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-600-1658042345",
+          "expected": 339,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              339
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              339
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              339
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1167155154",
+          "expected": 168,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              168
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              168
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              168
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1451697875",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-300-1358573335",
+          "expected": 299,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              299
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-2000-51694704",
+          "expected": 1999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1999
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1730433822",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1948984230-w",
+          "expected": 3265,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3265
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3265
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3265
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1476122478",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-143888246",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1267433727",
+          "expected": 200,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              200
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1052284667",
+          "expected": 238,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              238
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-740902130",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-2000-1680020735",
+          "expected": 1000,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1000
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1000
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1000
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2014937755",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-730335043",
+          "expected": 150,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              150
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-56433858",
+          "expected": 18,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              18
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-605154903-w",
+          "expected": 2777,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2777
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2777
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2777
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-74123814",
+          "expected": 233,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              233
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1000-249430548",
+          "expected": 999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              999
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1000-328240093",
+          "expected": 562,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              562
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              562
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              562
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-600-943347760",
+          "expected": 332,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              332
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              332
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              332
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1849962611",
+          "expected": 233,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              233
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1758576888",
+          "expected": 51,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              51
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              51
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              51
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1176350165",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-295712061",
+          "expected": 110,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              110
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              110
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              110
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-124330471",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1726635585-w",
+          "expected": 3382,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3382
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3382
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3382
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-469459482-w",
+          "expected": 4342,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4342
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4342
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4342
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2096149613",
+          "expected": 219,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              219
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1689019380",
+          "expected": 169,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              169
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-1176350165-w",
+          "expected": 3394,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3394
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3394
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3394
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1418448778",
+          "expected": 216,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              216
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1500-1613237627",
+          "expected": 255,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              255
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              255
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              255
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-605154903",
+          "expected": 48,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              48
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-5609792-w",
+          "expected": 2869,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2869
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2869
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2869
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1942235804",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1726447465",
+          "expected": 198,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              198
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-600-1080940335",
+          "expected": 95,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              95
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              95
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              95
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-124330471-w",
+          "expected": 1458,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1458
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1458
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1458
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1358205297",
+          "expected": 48,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              48
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1555937593",
+          "expected": 222,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              222
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1058304449",
+          "expected": 225,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              225
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-769032237",
+          "expected": 228,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              228
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1061135114",
+          "expected": 212,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              212
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-173384135-w",
+          "expected": 3460,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3460
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3460
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3460
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-224642255",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1013063008-w",
+          "expected": 2825,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2825
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2825
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2825
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1342819258",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-123623145",
+          "expected": 17,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              17
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              17
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1732391342",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-600-781674837",
+          "expected": 300,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              300
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2145053018",
+          "expected": 239,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              239
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-104351023-w",
+          "expected": 1517,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1517
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1517
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1517
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1406430018",
+          "expected": 228,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              228
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1601624645-w",
+          "expected": 8954,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8954
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8954
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8954
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-2000-10854122",
+          "expected": 1999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1999
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-1000-93693140",
+          "expected": 487,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              487
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              487
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              487
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-2000-1839917329",
+          "expected": 1152,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1152
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1152
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1152
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1230450342",
+          "expected": 112,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              112
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              112
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              112
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1871055178",
+          "expected": 49,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              49
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              49
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              49
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-600-1625894227",
+          "expected": 291,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              291
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1511865008-w",
+          "expected": 9212,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9212
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9212
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9212
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1951173766",
+          "expected": 237,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              237
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              237
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1974985732",
+          "expected": 189,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              189
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              189
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              189
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1248375570",
+          "expected": 184,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              184
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1500-1539478701",
+          "expected": 848,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              848
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              848
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              848
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1000-1431352947",
+          "expected": 500,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              500
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-762178264",
+          "expected": 236,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              236
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1161210763",
+          "expected": 210,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              210
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-300-1382195425",
+          "expected": 299,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              299
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              299
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1477566644",
+          "expected": 184,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              184
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1520219040",
+          "expected": 47,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              47
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              47
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              47
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-100-1983038900",
+          "expected": 99,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              99
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-469927315-w",
+          "expected": 3856,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3856
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3856
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3856
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-27825201",
+          "expected": 220,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              220
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-2068772623",
+          "expected": 142,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              142
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              142
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              142
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1508882448",
+          "expected": 216,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              216
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              216
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-336143688-w",
+          "expected": 9763,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              9763
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              9763
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              9763
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1871055178-w",
+          "expected": 4015,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4015
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4015
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4015
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-916367294",
+          "expected": 220,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              220
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              220
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-361065416-w",
+          "expected": 10469,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10469
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10469
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10469
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1358205297-w",
+          "expected": 2680,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              2680
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              2680
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              2680
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-600-1935485712",
+          "expected": 100,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              100
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              100
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              100
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-2000-1024169498",
+          "expected": 333,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              333
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              333
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              333
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1500-1800808714",
+          "expected": 252,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              252
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              252
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              252
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-600-2057456118",
+          "expected": 291,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              291
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              291
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-600-92830971",
+          "expected": 599,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              599
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-100-1013063008",
+          "expected": 48,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              48
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              48
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-469927315",
+          "expected": 58,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              58
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              58
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              58
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1500-250974954",
+          "expected": 750,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              750
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              750
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              750
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1399183711",
+          "expected": 200,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              200
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-1218109656",
+          "expected": 53,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              53
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              53
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              53
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-1000-1633237997",
+          "expected": 485,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              485
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              485
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              485
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-491297725",
+          "expected": 219,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              219
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              219
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1716516249",
+          "expected": 210,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              210
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-600-1706576270",
+          "expected": 300,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              300
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1000-1998944703",
+          "expected": 169,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              169
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1000-1630615670",
+          "expected": 169,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              169
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              169
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-600-1790149292",
+          "expected": 599,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              599
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-33940757",
+          "expected": 198,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              198
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-2076366245",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1000-86524867",
+          "expected": 567,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              567
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              567
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              567
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1000-1253025406",
+          "expected": 500,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              500
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1343310623-w",
+          "expected": 10889,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10889
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10889
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10889
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-266999334-w",
+          "expected": 3712,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3712
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3712
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3712
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-100-104351023",
+          "expected": 18,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              18
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              18
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-589005289",
+          "expected": 238,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              238
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1605206480",
+          "expected": 230,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              230
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-100-518009847",
+          "expected": 99,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              99
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1991303886-w",
+          "expected": 4043,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4043
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4043
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4043
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1000-678068846",
+          "expected": 999,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              999
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              999
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-1218109656-w",
+          "expected": 3272,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3272
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3272
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3272
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-714866342",
+          "expected": 235,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              235
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-2000-1457453740",
+          "expected": 341,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              341
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              341
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              341
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-248328191",
+          "expected": 138,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              138
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              138
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              138
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1853977825",
+          "expected": 144,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              144
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              144
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              144
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-1000-302625274",
+          "expected": 165,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              165
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              165
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              165
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-600-1598546435",
+          "expected": 350,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              350
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              350
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              350
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-600-1833180015",
+          "expected": 300,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              300
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1515783418",
+          "expected": 225,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              225
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-600-1630718882",
+          "expected": 300,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              300
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              300
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-336143688",
+          "expected": 150,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              150
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              150
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-856127037",
+          "expected": 230,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              230
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-173384135",
+          "expected": 50,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              50
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              50
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1000-930597558",
+          "expected": 559,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              559
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              559
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              559
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-942022514",
+          "expected": 228,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              228
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              228
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-600-351797073",
+          "expected": 101,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              101
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              101
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              101
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2056040791",
+          "expected": 198,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              198
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              198
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-1859245225-w",
+          "expected": 3594,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3594
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3594
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3594
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-100-1846128682",
+          "expected": 99,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              99
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1167155154-w",
+          "expected": 10605,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10605
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10605
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10605
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-847479688",
+          "expected": 230,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              230
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              230
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1601624645",
+          "expected": 146,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              146
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              146
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              146
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-300-58844509-w",
+          "expected": 10287,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10287
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10287
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10287
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-1000-274141459",
+          "expected": 484,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              484
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              484
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              484
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1272794437",
+          "expected": 212,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              212
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              212
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-1500-516156357",
+          "expected": 851,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              851
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              851
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              851
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-642909902",
+          "expected": 194,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              194
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              194
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              194
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-562346096-w",
+          "expected": 8470,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              8470
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              8470
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              8470
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1689019380-w",
+          "expected": 10335,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10335
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10335
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10335
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-487682482",
+          "expected": 235,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              235
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-487050927-w",
+          "expected": 10970,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10970
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10970
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10970
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-100-1368635449",
+          "expected": 99,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              99
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              99
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1000-290641874",
+          "expected": 500,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              500
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              500
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-209004628",
+          "expected": 238,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              238
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              238
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1144609277-w",
+          "expected": 10542,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              10542
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              10542
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              10542
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-600-888295787",
+          "expected": 599,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              599
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-717624967",
+          "expected": 145,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              145
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              145
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              145
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-299682386",
+          "expected": 222,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              222
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              222
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1162279497",
+          "expected": 226,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              226
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-502116190",
+          "expected": 57,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              57
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              57
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              57
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-873324537",
+          "expected": 225,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              225
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              225
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1500-822305133",
+          "expected": 1499,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1499
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1499
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1499
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1991303886",
+          "expected": 47,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              47
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              47
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              47
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1385941483",
+          "expected": 184,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              184
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              184
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-1500-2083281301",
+          "expected": 1499,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              1499
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              1499
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              1499
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-1000-1666776937",
+          "expected": 484,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              484
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              484
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              484
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-781180165",
+          "expected": 200,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              200
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              200
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-600-932416211",
+          "expected": 95,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              95
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              95
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              95
+            ]
+          }
+        },
+        {
+          "case": "dense_scc-300-1758576888-w",
+          "expected": 4267,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              4267
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              4267
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              4267
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1422115286",
+          "expected": 231,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              231
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              231
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-100-502116190-w",
+          "expected": 3403,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3403
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3403
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3403
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2028387121",
+          "expected": 226,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              226
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              226
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1343310623",
+          "expected": 166,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              166
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              166
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              166
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1250656581",
+          "expected": 210,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              210
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              210
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-1144609277",
+          "expected": 174,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              174
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              174
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              174
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-321565735",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1135218829",
+          "expected": 239,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              239
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              239
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-1500-220840502",
+          "expected": 750,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              750
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              750
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              750
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-794792244",
+          "expected": 234,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              234
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              234
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-300-487050927",
+          "expected": 170,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              170
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              170
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              170
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1176042115",
+          "expected": 80,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              80
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              80
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              80
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-1193446042",
+          "expected": 233,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              233
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              233
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-2100077374",
+          "expected": 236,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              236
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              236
+            ]
+          }
+        },
+        {
+          "case": "phase_ch-240-701421591",
+          "expected": 235,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              235
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              235
+            ]
+          }
+        },
+        {
+          "case": "coupled_chain-100-224642255-w",
+          "expected": 3408,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              3408
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              3408
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              3408
+            ]
+          }
+        },
+        {
+          "case": "phase_density-240-1352416488",
+          "expected": 60,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              60
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              60
+            ]
+          }
+        },
+        {
+          "case": "overlap_cycle-600-1274678993",
+          "expected": 599,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              599
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              599
+            ]
+          }
+        },
+        {
+          "case": "sparse_pairs-600-1896812321",
+          "expected": 335,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              335
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              335
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              335
+            ]
+          }
+        },
+        {
+          "case": "connected_incidence-300-1511865008",
+          "expected": 144,
+          "matched": true,
+          "results": {
+            "HiGHS-MILP": [
+              "OPTIMAL",
+              144
+            ],
+            "USN-Opt": [
+              "OPTIMAL",
+              144
+            ],
+            "USN-Opt-v2": [
+              "OPTIMAL",
+              144
+            ]
+          }
+        }
+      ],
+      "matched": 246
+    }
+  },
+  "independent_solver_family_groups": 1118,
+  "missing_witnesses": [],
+  "objective_reconstruction_errors": [],
+  "oracle_mismatches": [],
+  "reference_disagreements": [],
+  "run_errors": [],
+  "window_certificates": 250
+}

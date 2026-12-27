@@ -1,0 +1,47 @@
+{
+  "clock_ticks_per_second": 100,
+  "samples": [
+    {
+      "unix": 1796566123.5878954,
+      "processes": [
+        {
+          "pid": 469767,
+          "tasks": [
+            {
+              "tid": 469767,
+              "comm": "python",
+              "state": "R",
+              "utime": 10,
+              "stime": 2,
+              "cpu": 21,
+              "allowed": [
+                21
+              ],
+              "wchan": "0"
+            },
+            {
+              "tid": 469768,
+              "comm": "python",
+              "state": "S",
+              "utime": 0,
+              "stime": 0,
+              "cpu": 21,
+              "allowed": [
+                21
+              ],
+              "wchan": "futex_wait_queue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unix": 1796566124.6617033,
+      "processes": []
+    },
+    {
+      "unix": 1796566125.7243557,
+      "processes": []
+    }
+  ]
+}

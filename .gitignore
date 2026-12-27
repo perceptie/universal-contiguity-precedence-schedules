@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Compiled native artifacts (built locally via Makefile / build.sh)
+engine/libusn_core.so
+engine/libusn_core.dylib
+combinatorial/frozen_v2/libusn_core.so
+combinatorial/frozen_v2/libusn_core.dylib
+combinatorial/frontier_replay
+spatial/native/libusn_core.so
+spatial/native/libusn_core.dylib
+spatial/native/peak_area
+*.o
+*.tmp
+
+# OS / editor artifacts
+.DS_Store
+*.swp
